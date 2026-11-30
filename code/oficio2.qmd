@@ -32,7 +32,7 @@ execute:
 ```{r}
 #| label: params
 
-# Parâmetros de emissão centralizados — editar code/doc_params.R
+# Parâmetros de emissão centralizados - editar code/doc_params.R
 source(here::here("code", "doc_params.R"))
 ```
 

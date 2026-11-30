@@ -22,7 +22,7 @@
 # =============================================================================
 
 
-# Determinar a pasta code/ — o próprio 99_run_pipeline.R está dentro de code/
+# Determinar a pasta code/ - o próprio 99_run_pipeline.R está dentro de code/
 # Por isso o code_dir é simplesmente a pasta onde este ficheiro está.
 code_dir <- tryCatch({
   # Quando executado via Rscript: extrair pasta do --file=

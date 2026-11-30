@@ -8,7 +8,7 @@ Este anexo apresenta o guia prático passo a passo e a checklist operacional par
 
 ---
 
-## 🗓️ Fase 1 — Preparação e Apuramento Mensal (IMT)
+## 🗓️ Fase 1 - Preparação e Apuramento Mensal (IMT)
 
 Seguir rigorosamente estes passos pela ordem indicada:
 
@@ -88,7 +88,7 @@ render_documentos(ano = 2026, mes = 8, run_fase1 = TRUE, run_fase2 = FALSE)
 
 ---
 
-## 🚌 Fase 2 — Repartição pelos Operadores e Congelamento Tarifário
+## 🚌 Fase 2 - Repartição pelos Operadores e Congelamento Tarifário
 
 A Fase 2 é executada quando o apuramento mensal das **quotas dinâmicas dos operadores** (`1_quotas_<mes><aa>.csv`) já se encontra concluído no repositório `Compensacoes`.
 

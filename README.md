@@ -1,4 +1,4 @@
-# TML — Compensações do Passe Gratuito para Jovens (Navegante)
+# TML - Compensações do Passe Gratuito para Jovens (Navegante)
 
 Pipeline em **R** para o cálculo mensal da compensação financeira dos passes gratuitos para jovens (sub 23 anos) na Área Metropolitana de Lisboa (AML), a reportar ao **IMT**.
 
@@ -18,8 +18,8 @@ O processo divide-se em duas fases:
 
 | Fase                                    | O que faz                                                                                                                  | Scripts    | Saídas principais                                                                                                          |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Fase 1 — Apuramento (IMT)**          | Calcula a compensação mensal por titular e reporta ao IMT                                                                | `01`–`03` | Reporte AML/IMT, listas de controlo, `informacao1`, `oficio1`, `metodologia1`                                               |
-| **Fase 2 — Repartição (operadores)** | Reparte a compensação pelos 11 operadores/autoridades segundo as quotas mensais e estima o Congelamento Tarifário (TAT) | `04`–`05` | `passejovem_resumo.csv`, `passejovem_congelamento.csv`, Anexo II (xlsx), Anexo I (`metodologia2`), `informacao2`, `oficio2` |
+| **Fase 1 - Apuramento (IMT)**          | Calcula a compensação mensal por titular e reporta ao IMT                                                                | `01`–`03` | Reporte AML/IMT, listas de controlo, `informacao1`, `oficio1`, `metodologia1`                                               |
+| **Fase 2 - Repartição (operadores)** | Reparte a compensação pelos 11 operadores/autoridades segundo as quotas mensais e estima o Congelamento Tarifário (TAT) | `04`–`05` | `passejovem_resumo.csv`, `passejovem_congelamento.csv`, Anexo II (xlsx), Anexo I (`metodologia2`), `informacao2`, `oficio2` |
 
 A Fase 2 só se corre depois da Fase 1 e quando as **quotas mensais** estão disponíveis no repositório `Compensacoes` (repositório [`compensacoes-navegante`](https://github.com/tmlmobilidade/compensacoes-navegante), por omissão clonado em `../Compensacoes/`; outro caminho via variável de ambiente `COMPENSACOES_ROOT`).
 
@@ -61,7 +61,7 @@ data/2026_08_agosto/input/
 | `nif_repescagem.csv`            | `card_serial_number → fiscal_number` (preenche NIFs em falta)                 | Quando surgem NIFs recuperados |
 | `nif_correct.csv`               | `card_serial_number; birth_date; fiscal_number` (NIFs/datas errados)           | Quando se detetam erros        |
 | `data_nascimento_correct.csv`   | `card_serial_number; dn_errada; fiscal_number; dn_corrigida`                   | Idem                           |
-| `id_exception.csv`              | `doc_type; doc_number; motivo` — documentos a **agrupar** apesar de anomalias | Casos validados manualmente    |
+| `id_exception.csv`              | `doc_type; doc_number; motivo` - documentos a **agrupar** apesar de anomalias | Casos validados manualmente    |
 | `compensacao_pj_anteriores.csv` | Histórico mensal                                                              | Atualizado automaticamente     |
 
 ### 4. Verificar o template do reporte
@@ -177,13 +177,13 @@ Em `data/AAAA_MM_mes/output/`:
 | `AAAA_MM_limpos_preagregacao.csv`            | Dados limpos antes da agregação (intermédio)                                                   |
 | `AAAA_MM_complemento_azambuja.csv`           | Complemento Azambuja normalizado                                                                  |
 | `AAAA_MM_registos_brutos.rds`                | Nº de registos brutos (para o histórico)                                                        |
-| `AAAA_MM_compensacao_por_titulo.csv`         | **Fase 2** — compensação por título, decomposta em Navegante / Complemento CM / Viver Cascais |
-| `AAAA_MM_passejovem_resumo.csv`              | **Fase 2** — compensação por título de referência e por operador (11 operadores)             |
-| `AAAA_MM_passejovem_congelamento.csv`        | **Fase 2** — Congelamento Tarifário (TAT) por operador                                          |
-| `docs/AAAA_MM_informacao1/oficio1.pdf/.docx` | **Fase 1** — Informação 1 e Ofício 1 (IMT)                                                    |
-| `docs/AAAA_MM_informacao2/oficio2.pdf/.docx` | **Fase 2** — Informação 2 e Ofício 2 (operadores)                                             |
-| `docs/AAAA_MM_AnexoI_metodologia.pdf`        | **Fase 2** — Anexo I: nota metodológica com repartição                                        |
-| `docs/AAAA_MM_AnexoII_reparticao.xlsx`       | **Fase 2** — Anexo II: repartição e congelamento em Excel com fórmulas                        |
+| `AAAA_MM_compensacao_por_titulo.csv`         | **Fase 2** - compensação por título, decomposta em Navegante / Complemento CM / Viver Cascais |
+| `AAAA_MM_passejovem_resumo.csv`              | **Fase 2** - compensação por título de referência e por operador (11 operadores)             |
+| `AAAA_MM_passejovem_congelamento.csv`        | **Fase 2** - Congelamento Tarifário (TAT) por operador                                          |
+| `docs/AAAA_MM_informacao1/oficio1.pdf/.docx` | **Fase 1** - Informação 1 e Ofício 1 (IMT)                                                    |
+| `docs/AAAA_MM_informacao2/oficio2.pdf/.docx` | **Fase 2** - Informação 2 e Ofício 2 (operadores)                                             |
+| `docs/AAAA_MM_AnexoI_metodologia.pdf`        | **Fase 2** - Anexo I: nota metodológica com repartição                                        |
+| `docs/AAAA_MM_AnexoII_reparticao.xlsx`       | **Fase 2** - Anexo II: repartição e congelamento em Excel com fórmulas                        |
 
 ---
 

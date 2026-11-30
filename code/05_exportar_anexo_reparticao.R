@@ -306,7 +306,7 @@ exportar_anexo_reparticao <- function(ano, mes, raiz = here_root()) {
 
   mergeCells(wb, ws1, rows = 1, cols = 1:35)
   writeData(wb, ws1,
-            x = sprintf("     Distribuição das compensações Passe Jovem pelos Operadores — %s %d", mes_nome, ano),
+            x = sprintf("     Distribuição das compensações Passe Jovem pelos Operadores - %s %d", mes_nome, ano),
             startRow = 1, startCol = 1)
   addStyle(wb, ws1, st_title, rows = 1, cols = 1:35, gridExpand = TRUE)
   setRowHeights(wb, ws1, rows = 1, heights = 26)
@@ -458,7 +458,7 @@ exportar_anexo_reparticao <- function(ano, mes, raiz = here_root()) {
   # Títulos e sub-cabeçalhos da Folha 2 (com linha 2 de separação igual à Folha 1)
   mergeCells(wb, ws2, rows = 1, cols = 1:9)
   writeData(wb, ws2,
-            x = sprintf("     Distribuição das compensações Passe Jovem pelos Operadores — %s %d", mes_nome, ano),
+            x = sprintf("     Distribuição das compensações Passe Jovem pelos Operadores - %s %d", mes_nome, ano),
             startRow = 1, startCol = 1)
   addStyle(wb, ws2, st_title, rows = 1, cols = 1:9, gridExpand = TRUE)
   setRowHeights(wb, ws2, rows = 1, heights = 26)

@@ -1,6 +1,6 @@
 # =============================================================================
-# utils_extenso.R — Conversão de montantes em euros por extenso (Português de Portugal)
-# Distribuição de Receitas Navegante — TML
+# utils_extenso.R - Conversão de montantes em euros por extenso (Português de Portugal)
+# Distribuição de Receitas Navegante - TML
 # =============================================================================
 
 #' Converte um valor numérico em euros para a sua representação por extenso em PT-PT.

@@ -206,7 +206,7 @@ preparar_dados <- function(ano, mes, raiz = here_root()) {
   dt_main <- remove_lxbt(dt_main)
   message(sprintf("  Registos LX-BT removidos: %d", n_antes - nrow(dt_main)))
 
-  # 5b. Corrigir o "perfil de criança" — linha sem operador/bilhete
+  # 5b. Corrigir o "perfil de criança" - linha sem operador/bilhete
   #     O sistema ITS gera uma linha extra por cartão para crianças (<12 anos)
   #     com ticket_operator_code e ticket_code a NA.
   #     Esta linha deve ser tratada como Navegante 12 (código 1020).

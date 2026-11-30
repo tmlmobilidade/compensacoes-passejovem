@@ -1,6 +1,6 @@
 # =============================================================================
-# build_reference_doc.R — Gera o reference-doc do Pandoc/Quarto para DOCX
-# Distribuição de Receitas Navegante — TML
+# build_reference_doc.R - Gera o reference-doc do Pandoc/Quarto para DOCX
+# Distribuição de Receitas Navegante - TML
 #
 # Lê code/templates/TML_Informacao_template.docx (modelo oficial TML)
 # e garante que TODOS os estilos esperados pelo Pandoc estão definidos
@@ -227,7 +227,7 @@ build_reference_doc <- function(
     )
     num_xml <- sub('<w:abstractNum w:abstractNumId="9"[^>]*>.*?</w:abstractNum>', abs9_new, num_xml)
 
-    # Atualizar abstractNumId="13" (numId 4 — bullet points compactos TMLLista) mantendo o caractere bullet U+2022 original
+    # Atualizar abstractNumId="13" (numId 4 - bullet points compactos TMLLista) mantendo o caractere bullet U+2022 original
     num_xml <- sub(
       '(<w:abstractNum w:abstractNumId="13"[^>]*>.*?)<w:pStyle w:val="PargrafodaLista"/>(<w:lvlText [^>]*/>)<w:lvlJc w:val="left"/><w:pPr>.*?</w:pPr><w:rPr>.*?</w:rPr>',
       paste0(

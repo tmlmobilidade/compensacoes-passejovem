@@ -49,7 +49,7 @@ flowchart LR
     class S1,S2,S3,S4 stepStyle
 ```
 
-### Passo 1 — Identificar novos cartões `semNIF` no mês de referência
+### Passo 1 - Identificar novos cartões `semNIF` no mês de referência
 
 Após uma primeira execução dos Passos `01` e `02` do pipeline para o novo mês (ex.: agosto de 2026), comparam-se os registos `semNIF` do mês em análise com os do mês anterior (ex.: julho de 2026) usando a segunda metade do script [`code/test/repescagem_add.R`](../code/test/repescagem_add.R):
 
@@ -78,7 +78,7 @@ semNIF_compare0807$card_serial_number
 
 ---
 
-### Passo 2 — Consultar a tabela `F_AUX_PROFILE_CARDS` noutra Base de Dados
+### Passo 2 - Consultar a tabela `F_AUX_PROFILE_CARDS` noutra Base de Dados
 
 Colar a lista de números de série de cartão na cláusula `IN (...)` do script [`data/auxiliar/repescagem_nif_otherDB.sql`](../data/auxiliar/repescagem_nif_otherDB.sql) e executar a consulta na base de dados onde reside `F_AUX_PROFILE_CARDS`:
 
@@ -98,11 +98,11 @@ WHERE FISCAL_NUMBER IS NOT NULL
   );
 ```
 
-Exportar o resultado da query para um ficheiro CSV (separado por `;`, com as colunas `card_serial_number` e `fiscal_number`) na pasta `data/auxiliar/` — por exemplo, `data/auxiliar/nif_repescagem202610.csv`.
+Exportar o resultado da query para um ficheiro CSV (separado por `;`, com as colunas `card_serial_number` e `fiscal_number`) na pasta `data/auxiliar/` - por exemplo, `data/auxiliar/nif_repescagem202610.csv`.
 
 ---
 
-### Passo 3 — Atualizar o ficheiro cumulativo `nif_repescagem.csv` e voltar a correr a Fase 1
+### Passo 3 - Atualizar o ficheiro cumulativo `nif_repescagem.csv` e voltar a correr a Fase 1
 
 Com o novo ficheiro exportado (ex.: `nif_repescagem202610.csv`), executar o bloco inicial de [`code/test/repescagem_add.R`](../code/test/repescagem_add.R) para incorporar os novos registos sem duplicados no ficheiro cumulativo `data/auxiliar/nif_repescagem.csv`:
 
@@ -140,7 +140,7 @@ Após gravar `data/auxiliar/nif_repescagem.csv`, **deve voltar-se a correr a Fas
 
 ---
 
-### Passo 4 — Sincronizar a tabela na base de dados PostgreSQL (`dep`){.navpill}
+### Passo 4 - Sincronizar a tabela na base de dados PostgreSQL (`dep`){.navpill}
 
 Para manter a tabela `public.nif_repescagem2024` da base de dados PostgreSQL (`dep > public`) sincronizada com o ficheiro cumulativo, pode seguir-se uma das duas opções documentadas em [`data/auxiliar/insert_repescagem202610.sql`](../data/auxiliar/insert_repescagem202610.sql):
 

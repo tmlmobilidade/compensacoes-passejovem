@@ -22,7 +22,7 @@ Os registos elegíveis são então divididos em dois universos disjuntos consoan
 
 ## Regras de Agregação por Titular
 
-Um mesmo jovem pode apresentar **múltiplos registos no mesmo mês** — seja por substituição de cartão (mudança de `card_serial_number`), seja pela coexistência de um título base com um complemento inter-regional (ex.: *Navegante Metropolitano* + *Complemento CM*), seja ainda pela transição entre títulos (*Viver Cascais* ou *Navegante 12* para *Sub18+TP* / *Sub23+TP*).
+Um mesmo jovem pode apresentar **múltiplos registos no mesmo mês** - seja por substituição de cartão (mudança de `card_serial_number`), seja pela coexistência de um título base com um complemento inter-regional (ex.: *Navegante Metropolitano* + *Complemento CM*), seja ainda pela transição entre títulos (*Viver Cascais* ou *Navegante 12* para *Sub18+TP* / *Sub23+TP*).
 
 ::: {.callout-tip collapse="true"}
 ## Otimização Computacional (`singles` vs. `multis`)
@@ -105,13 +105,13 @@ Para agregar corretamente vários cartões pertencentes à mesma pessoa sem NIF 
 
 | Situação Detetada | Motivo Registado (`motivo_doc`) | Chave de Agrupamento (`group_id`) |
 | :--- | :--- | :--- |
-| **Documento válido e sem anomalias** | — | **Por Documento** (`DOC_<tipo>_<número>`) |
+| **Documento válido e sem anomalias** | - | **Por Documento** (`DOC_<tipo>_<número>`) |
 | **Documento na lista `id_exception.csv`** | `"Passaporte/Documento partilhado por jovens diferentes (fraude/excecao)"` | **Por Documento** (`DOC_<tipo>_<número>`) |
 | **Mesmo `doc_number` com datas de nascimento distintas** | `"Documento com datas de nascimento distintas"` | **Por Cartão** (`CARD_<n.º série>`) |
 | **Cartão de Cidadão (`CITIZEN_CARD`) anómalo** (só zeros, só noves, dígitos repetidos ou $< 6$ dígitos) | `"Cartao de Cidadao com ..."` | **Por Cartão** (`CARD_<n.º série>`) |
 | **Outro documento só zeros ou só noves** | `"Documento com apenas zeros/noves"` | **Por Cartão** (`CARD_<n.º série>`) |
 | **Valores de teste/inválidos** (`test`, `teste`, `null`, `none`, `na`, `xxx`, `12345`, `123456`) | `"Documento com valor invalido"` | **Por Cartão** (`CARD_<n.º série>`) |
-| **Sem documento preenchido** | — | **Por Cartão** (`CARD_<n.º série>`) |
+| **Sem documento preenchido** | - | **Por Cartão** (`CARD_<n.º série>`) |
 
 ::: {.callout-warning}
 ## Lista de Exceções de Identificação (`data/auxiliar/id_exception.csv`)

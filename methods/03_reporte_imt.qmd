@@ -56,7 +56,7 @@ Os dados são escritos a partir da **linha 13** (`TEMPLATE_DATA_START_ROW = 13L`
 | **K (11)** | **Compensação (€)** (`compensacao`) | Estimativa sem bilhética *(vazio)* |
 | **L (12)** | Categoria (`"A"` ou `"B"`) | **Compensação (€)** (`compensacao`) |
 | **M (13)** | **N.º do cartão de suporte** (`cardserialnumber_new`) | Categoria (`"A"` ou `"B"`) |
-| **N (14)** | — | **N.º do cartão de suporte** (`cardserialnumber_new`) |
+| **N (14)** | - | **N.º do cartão de suporte** (`cardserialnumber_new`) |
 
 * **Ordenação**: a folha `ComNIF` é ordenada numericamente por `fiscal_number`; a folha `SemNIF` é ordenada alfabeticamente por `doc_type` e `doc_number`.
 * **Número do cartão de suporte ao título de transporte**: é um campo **não solicitado**, que a TML considera ser relevante adicionar.

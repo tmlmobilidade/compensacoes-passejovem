@@ -254,7 +254,7 @@ read_passe_jovem <- function(path) {
     # Remover colunas não usadas (silencioso se não existirem)
     select(-any_of(c("ticket_code_base", "v_delivered"))) |>
     mutate(
-      # Converter tipos — suppressWarnings porque XLSX pode ter células não-numéricas
+      # Converter tipos - suppressWarnings porque XLSX pode ter células não-numéricas
       # (erros Excel, brancos) que geram avisos de coerção; os NAs são filtrados adiante
       year_dist            = suppressWarnings(as.integer(year_dist)),
       month_dist           = suppressWarnings(as.integer(month_dist)),
@@ -323,7 +323,7 @@ read_complemento_azambuja_xlsx <- function(path, sheet = 2) {
 
 
 #' Lê o ficheiro Excel de Cascais (TML_<mes><ano>.xlsx)
-#' O ficheiro não tem preço base preenchido — usamos o valor fixo PRECO_CASCAIS.
+#' O ficheiro não tem preço base preenchido - usamos o valor fixo PRECO_CASCAIS.
 #'
 #' @param path Caminho para o ficheiro XLSX
 #' @param ano  Ano de referência

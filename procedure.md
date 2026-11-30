@@ -7,7 +7,7 @@ As regras de compensação estão definidas na [Portaria 7-A/2024](https://diari
 
 - Todos os jovens até 23 anos (inclusive), com NIF e data de nascimento.
   - Exceção para estudantes de Arquitetura e Urbanismo, Ciências Farmacêuticas, Medicina, Medicina Dentária e Medicina Veterinária: o limite é 24 anos (inclusive); têm de entregar um documento da universidade.
-- Não podem ter mais do que 1 passe gratuito (por exemplo Navegante em Lisboa e Andante no Porto) — verificado pelo IMT após comparação das tabelas enviadas com a lista de NIF.
+- Não podem ter mais do que 1 passe gratuito (por exemplo Navegante em Lisboa e Andante no Porto) - verificado pelo IMT após comparação das tabelas enviadas com a lista de NIF.
 - Não é necessário ter o passe da área de residência (pode escolher outra área).
 - Pode viver em CIM distintas e ter o complemento de passe interregional (ex: Torres Vedras, Oeste).
 - Tem de estar dentro da validade: idade (perfil) ou validade do cartão.
@@ -35,7 +35,7 @@ Há 2 títulos em vigor:
 - Navegante Metropolitano sub18 + TP
 - Navegante Metropolitano sub23 + TP
 
-Deixaram de existir os Navegantes municipais sub18 e sub23, e o Navegante 12. No entanto, os títulos 4_18 e sub23 continuam a ser carregados mensalmente em algumas exceções (sem NIF associado, ou com mais do que 1 cartão ativo — ex: cartão de substituição após perda, sem dar baixa). Há ideia de acabar com a possibilidade de adquirir estes títulos, mas nalgumas máquinas ainda é possível (fora do controlo da TML).
+Deixaram de existir os Navegantes municipais sub18 e sub23, e o Navegante 12. No entanto, os títulos 4_18 e sub23 continuam a ser carregados mensalmente em algumas exceções (sem NIF associado, ou com mais do que 1 cartão ativo - ex: cartão de substituição após perda, sem dar baixa). Há ideia de acabar com a possibilidade de adquirir estes títulos, mas nalgumas máquinas ainda é possível (fora do controlo da TML).
 
 ### Preço base (título de referência)
 
@@ -63,8 +63,8 @@ O processo mensal tem duas fases, que podem ser corridas em separado (`RUN_FASE1
 
 | Fase | Objetivo | Destinatário | Scripts | Documentos |
 | --- | --- | --- | --- | --- |
-| **Fase 1 — Apuramento** | Calcular a compensação mensal por titular (comNIF/semNIF) e reportar ao IMT | IMT | `01` a `03` | `informacao1`, `oficio1`, `metodologia1` |
-| **Fase 2 — Repartição** | Repartir a compensação pelos 11 operadores/autoridades e estimar o Congelamento Tarifário (TAT) | Operadores | `04` e `05` | `metodologia2` (Anexo I), `informacao2`, `oficio2`, Anexo II (Excel) |
+| **Fase 1 - Apuramento** | Calcular a compensação mensal por titular (comNIF/semNIF) e reportar ao IMT | IMT | `01` a `03` | `informacao1`, `oficio1`, `metodologia1` |
+| **Fase 2 - Repartição** | Repartir a compensação pelos 11 operadores/autoridades e estimar o Congelamento Tarifário (TAT) | Operadores | `04` e `05` | `metodologia2` (Anexo I), `informacao2`, `oficio2`, Anexo II (Excel) |
 
 A Fase 2 depende de:
 
@@ -99,10 +99,10 @@ PasseJovem/
 │   ├── idades23-1.sql                       # Query SQL (Oracle) para exportar perfis sub23+1 (127/130)
 │   ├── informacao1.qmd                      # Informação de serviço
 │   ├── oficio1.qmd                          # Ofício de envio ao IMT
-│   ├── metodologia1.qmd                     # Fase 1 — Anexo - Nota Metodológica
-│   ├── informacao2.qmd                      # Fase 2 — Informação de serviço (repartição)
-│   ├── oficio2.qmd                          # Fase 2 — Ofício aos operadores
-│   └── metodologia2.qmd                     # Fase 2 — Anexo I - Nota Metodológica com repartição
+│   ├── metodologia1.qmd                     # Fase 1 - Anexo - Nota Metodológica
+│   ├── informacao2.qmd                      # Fase 2 - Informação de serviço (repartição)
+│   ├── oficio2.qmd                          # Fase 2 - Ofício aos operadores
+│   └── metodologia2.qmd                     # Fase 2 - Anexo I - Nota Metodológica com repartição
 └── data/
     ├── auxiliar/                            # Correções, exceções e histórico
     └── <ano>_<mm>_<mes>/
@@ -159,11 +159,11 @@ run_pipeline(ano = 2026, meses = 7)
 >   - `FALSE`: salta a renderização dos documentos Quarto (PDF/DOCX).
 > - Podem também ser sobrepostos diretamente na chamada `run_pipeline(ano = 2026, meses = 7, render_docs = FALSE, run_fase1 = FALSE, run_fase2 = TRUE)`.
 
-# Fase 1 — Apuramento mensal (IMT)
+# Fase 1 - Apuramento mensal (IMT)
 
 Passos `01`, `02` e `03`. Resultado: reporte Excel ao IMT, listas de controlo e documentos `informacao1`, `oficio1` e `metodologia1`.
 
-## Passo 01 — Preparar dados (`01_preparar_dados.R`)
+## Passo 01 - Preparar dados (`01_preparar_dados.R`)
 
 1. **Leitura**: ficheiro `*PasseJovem*` (XLSX; CSV só como legado), `TML_*.xlsx` (Cascais) e Azambuja (ficheiro `*Complemento_Azambuja*` ou folha "Azambuja" do XLSX principal). Os nomes das colunas são normalizados para minúsculas; `ID_DOC_NUMBER → doc_number` e `ID_DOC_NUMBER_DESC → doc_type`.
 2. **Cascais**: `ticket_operator_code = 21`, `price = 0`, `price_ticket_base = 20`. Junta-se ao ficheiro principal.
@@ -179,9 +179,9 @@ Passos `01`, `02` e `03`. Resultado: reporte Excel ao IMT, listas de controlo e 
 10. **Idade em casos-limite** (ignora-se o dia de aniversário): se `age == 25` e nasceu no mês de referência → `24`; se `age == 3` e nasceu no mês de referência → `4`.
 
 > [!IMPORTANT]
-> Se houver mais do que um ficheiro `PasseJovem` ou `TML_*`, o pipeline usa o primeiro e emite um aviso — mantém só um por pasta.
+> Se houver mais do que um ficheiro `PasseJovem` ou `TML_*`, o pipeline usa o primeiro e emite um aviso - mantém só um por pasta.
 
-## Passo 02 — Calcular compensações (`02_calcular_compensacoes.R`)
+## Passo 02 - Calcular compensações (`02_calcular_compensacoes.R`)
 
 ### Filtro dos passes do mês
 
@@ -222,22 +222,22 @@ numval >= 20  →  compensacao = preço_base
 Após as correções, registos com `age_new == 3` (demasiado novo) ou `age_new >= 25` são **excluídos** da compensação e guardados em `age_nok.csv`.
 
 > [!NOTE]
-> O limite legal é 23 (24 para os cursos listados). O pipeline só exclui ≥ 25; os com 24 anos entram na compensação e são cruzados com o ficheiro `idades23*.csv` (perfis `127` e `130` da BD `F_AUX_PROFILE_CARDS` — estudantes sub23+1 confirmados). Apenas os 24 anos que **não** constam nessa lista ficam em `a_verificar.csv` para conferência junto do Departamento de Clientes.
+> O limite legal é 23 (24 para os cursos listados). O pipeline só exclui ≥ 25; os com 24 anos entram na compensação e são cruzados com o ficheiro `idades23*.csv` (perfis `127` e `130` da BD `F_AUX_PROFILE_CARDS` - estudantes sub23+1 confirmados). Apenas os 24 anos que **não** constam nessa lista ficam em `a_verificar.csv` para conferência junto do Departamento de Clientes.
 
-## semNIF — documentos e exceções
+## semNIF - documentos e exceções
 
 Quem não tem NIF é identificado pelo documento (`doc_type`, `doc_number`). Para evitar fundir pessoas diferentes com documentos "dummy" (ex: `00000`):
 
 
 | Situação                                                                           | Motivo registado                                         | Agrupa por                                                                                                       |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Documento válido, sem anomalia                                                      | —                                                       | **documento** (soma validações de vários cartões do mesmo titular, ex: passaportes `PA1234XX` e `U012345YY`) |
+| Documento válido, sem anomalia                                                      | -                                                       | **documento** (soma validações de vários cartões do mesmo titular, ex: passaportes `PA1234XX` e `U012345YY`) |
 | Documento em `id_exception.csv`                                                      | "… partilhado por jovens diferentes (fraude/exceção)" | **documento** (exceção para juntar)                                                                            |
 | Mesmo `doc_number` com datas de nascimento distintas                                 | "Documento com datas de nascimento distintas"            | **cartão**                                                                                                      |
 | Cartão de Cidadão só zeros / só noves / dígitos repetidos / < 6 dígitos        | "Cartão de Cidadão com …"                             | **cartão**                                                                                                      |
 | Outro documento só zeros / só noves                                                | "Documento com apenas zeros/noves"                       | **cartão**                                                                                                      |
 | Valores inválidos (`test`, `teste`, `null`, `none`, `na`, `xxx`, `12345`, `123456`) | "Documento com valor inválido"                          | **cartão**                                                                                                      |
-| Sem documento                                                                        | —                                                       | **cartão**                                                                                                      |
+| Sem documento                                                                        | -                                                       | **cartão**                                                                                                      |
 
 Todos os casos com motivo são exportados para `<ano>_<mm>_documentos_estranhos_semNIF.csv` (um registo por cartão).
 
@@ -249,10 +249,10 @@ Formato `doc_type;doc_number;motivo`. Se `doc_type` estiver vazio, a correspond�
 
 Lista para confirmação manual, com os motivos (por esta ordem na tabela exportada):
 
-1. **Exceção ID (datas de nascimento distintas)** — documento em `id_exception.csv`;
+1. **Exceção ID (datas de nascimento distintas)** - documento em `id_exception.csv`;
 2. **Documento com datas de nascimento distintas** (semNIF);
-3. **Idade > 23** (com NIF) — inclui os de 24 anos que **não** constam na exportação `idades23*.csv` (perfis `127`/`130` sub23+1 ativos no mês, extraídos de `F_AUX_PROFILE_CARDS` via `code/idades23-1.sql`). Se existirem vários ficheiros `idades23*.csv` em `input/`, o pipeline usa automaticamente o mais recente;
-4. **Sem NIF** — titular não identificado por NIF.
+3. **Idade > 23** (com NIF) - inclui os de 24 anos que **não** constam na exportação `idades23*.csv` (perfis `127`/`130` sub23+1 ativos no mês, extraídos de `F_AUX_PROFILE_CARDS` via `code/idades23-1.sql`). Se existirem vários ficheiros `idades23*.csv` em `input/`, o pipeline usa automaticamente o mais recente;
+4. **Sem NIF** - titular não identificado por NIF.
 
 ### Query SQL para perfis sub23+1 (`code/idades23-1.sql`)
 
@@ -273,7 +273,7 @@ WHERE CARD_PROFILE_ID IN (127, 130) -- sub23+1
 -- salvar em input como 'idades23-1_${table}_${timestamp}.csv'
 ```
 
-## Passo 03 — Exportar reporte (`03_exportar_reporte.R`)
+## Passo 03 - Exportar reporte (`03_exportar_reporte.R`)
 
 Copia o template oficial **v2** (`Exemplos/Template_PASSE GRATUITO JOVEM - REPORTE - CIM_AT para IMT (Mensal) - 2026 - V2.xlsx`) e preenche-o preservando os estilos. Folhas: `AML_<ano>_<mm>_ComNIF`, `AML_<ano>_<mm>_SemNIF`, `RESUMO_<ano>_<mm>_AML`.
 
@@ -286,17 +286,17 @@ Copia o template oficial **v2** (`Exemplos/Template_PASSE GRATUITO JOVEM - REPOR
 
 ---
 
-# Fase 2 — Repartição pelos operadores e congelamento tarifário
+# Fase 2 - Repartição pelos operadores e congelamento tarifário
 
 Passos `04` e `05`. **Pré-requisitos:** Fase 1 concluída para o mês e ficheiro de quotas do mês disponível em `Compensacoes` (caminho configurável com a variável de ambiente `COMPENSACOES_ROOT`; as listas, se não existirem localmente, são lidas do GitHub). Resultado: `compensacao_por_titulo.csv`, `passejovem_resumo.csv`, `passejovem_congelamento.csv`, Anexo II (Excel) e documentos `metodologia2` (Anexo I), `informacao2` e `oficio2`.
 
 Ordem de execução:
 
-1. **Passo 04** — calcula a repartição e o congelamento (3 CSV em `output/`);
-2. **Passo 05** — lê o `passejovem_resumo.csv` do Passo 04 e gera o Anexo II em `output/docs/`;
-3. **Documentos** — `metodologia2`, `informacao2` e `oficio2` (ver secção *Documentos*).
+1. **Passo 04** - calcula a repartição e o congelamento (3 CSV em `output/`);
+2. **Passo 05** - lê o `passejovem_resumo.csv` do Passo 04 e gera o Anexo II em `output/docs/`;
+3. **Documentos** - `metodologia2`, `informacao2` e `oficio2` (ver secção *Documentos*).
 
-## Passo 04 — Estimar compensação por operador e congelamento (`04_estimar_compensacao_operadores.R`)
+## Passo 04 - Estimar compensação por operador e congelamento (`04_estimar_compensacao_operadores.R`)
 
 Estima a repartição mensal das compensações Passe Jovem pelos **11 operadores** (`CP`, `FT`, `TT`, `SL`, `ML`, `MTS`, `Carris`, `TCB`, `AT Cascais`, `AT TML - CM`, `BT Oeste`) e o respetivo **Congelamento Tarifário (TAT)**, cruzando os outputs do Passo 02 com as listas e quotas do repositório `Compensacoes` (repositório `compensacoes-navegante`, por omissão em `../Compensacoes/`).
 
@@ -407,13 +407,13 @@ Todos os CSV são gravados com separador `;`, vírgula decimal `,` e UTF-8 BOM (
 
 ---
 
-## Passo 05 — Exportar Anexo II de Repartição (`05_exportar_anexo_reparticao.R`)
+## Passo 05 - Exportar Anexo II de Repartição (`05_exportar_anexo_reparticao.R`)
 
 Gera o ficheiro Excel formatado `data/<ano>_<mm>_<mes>/output/docs/<ano>_<mm>_AnexoII_reparticao.xlsx` a partir de `<ano>_<mm>_passejovem_resumo.csv`, `titulos.csv`, `1_quotas_<mes><aa>.csv` e `tat.csv`. Pode ser executado autonomamente (`exportar_anexo_reparticao(ano, mes)`) em menos de 1 segundo.
 
 ### Estrutura e Fórmulas do Workbook
 
-1. **Folha 1 — `<mes><aa>` (ex.: `jul26`)**:
+1. **Folha 1 - `<mes><aa>` (ex.: `jul26`)**:
 
    - **Bloco esquerdo (colunas `A:W`)**: `ano`, `mês`, `ticket_operator_code`, `ticket_code`, `titulo`, `Modalidade título`, `pvp`, `Título Base`, `Preço do título base`, `Nº passes com validações`, `Validações`, `Compensação total` e os 11 operadores (`CP` a `BT Oeste`).
    - **Coluna `X`**: separador em branco.
@@ -422,14 +422,14 @@ Gera o ficheiro Excel formatado `data/<ano>_<mm>_<mes>/output/docs/<ano>_<mm>_An
      - Nas linhas de título (`linhas 5 a 10`), cada célula de operador (`M:W`) usa a fórmula `=$L<row>*<col_quota><row>` (Compensação total $\times$ Quota), sem arredondamento intermédio.
      - As linhas de subtotal `Total Passes Navegante` (`linha 11`) e `Total Outros Passes` (`linha 12`) usam `=SUM(...)` sem arredondamento.
      - Apenas a linha final `Total` (`linha 13`) arredonda a soma dos dois subtotais a 2 casas decimais (`=ROUND(SUM(L11:L12), 2)` .. `=ROUND(SUM(W11:W12), 2)`), aplicando o **Método dos Maiores Restos** (`arredondar_maiores_restos` / `arredondar_operadores_10` em `00_config.R`) caso exista diferença de cêntimos face ao total global `L13` apurado no Passo 03.
-2. **Folha 2 — `<mes><aa>_resumo_congelamento` (ex.: `jul26_resumo_congelamento`)**:
+2. **Folha 2 - `<mes><aa>_resumo_congelamento` (ex.: `jul26_resumo_congelamento`)**:
 
    - **Tabela principal (linhas 6 a 16, com `TT` e `SL` agregados em `TT SL`)**:
      - Colunas `D:F` (**Compensação Passe Jovem (€)**, em tons dourados):
        - `Passes Navegante` (`D`): `='jul26'!M11` .. `='jul26'!W11` (e `='jul26'!O11+'jul26'!P11` para `TT SL`)
        - `Outros Passes` (`E`): `='jul26'!M12` .. `='jul26'!W12` (e `='jul26'!O12+'jul26'!P12` para `TT SL`)
        - `TOTAL` (`F`): `='jul26'!M13` .. `='jul26'!W13` (e `='jul26'!O13+'jul26'!P13` para `TT SL`, já arredondados a 2 casas decimais na Folha 1 pelo Método dos Maiores Restos)
-     - Colunas `G:I` (**Compensação por Congelamento Tarifário — TAT (€)**, diferenciadas em tons de cinzento):
+     - Colunas `G:I` (**Compensação por Congelamento Tarifário - TAT (€)**, diferenciadas em tons de cinzento):
        - `Congelamento Passes Navegante` (`G`): `=D<row>*$I$20`
        - `Congelamento Outros Passes` (`H`): `=E<row>*$I$21`
        - `Congelamento TOTAL` (`I`): `=ROUND(G<row>+H<row>, 2)` (com ajuste pelo Método dos Maiores Restos quando necessário)
@@ -461,7 +461,7 @@ Atualizar `doc_params.R` a cada mês antes de gerar os documentos. Os números d
 
 ## Checklist mensal
 
-**Fase 1 — Apuramento (IMT)**
+**Fase 1 - Apuramento (IMT)**
 
 1. Criar `data/<ano>_<mm>_<mes>/input/` e colocar o XLSX ITS, o ficheiro Cascais e o CSV de perfis sub23+1 (`idades23-1_F_AUX_PROFILE_CARDS_<timestamp>.csv`, exportado via `code/idades23-1.sql`).
 2. Atualizar `data/auxiliar/` se houver novas correções/exceções.
@@ -470,7 +470,7 @@ Atualizar `doc_params.R` a cada mês antes de gerar os documentos. Os números d
 5. Validar o reporte Excel e enviar ao IMT.
 6. Atualizar as referências dos documentos (`numero_informacao1`, `numero_oficio1`) em `Compensacoes/lists/documents_nr.csv`, atualizar `doc_params.R` e gerar `informacao1` e `oficio1`.
 
-**Fase 2 — Repartição pelos operadores**
+**Fase 2 - Repartição pelos operadores**
 
 7. Confirmar que o ficheiro de quotas do mês existe em `Compensacoes` (`1_quotas_<mes><aa>.csv`) e que `tat.csv`/`titulos.csv` estão atualizados.
 8. Correr a Fase 2 (`RUN_FASE1 = FALSE`, `RUN_FASE2 = TRUE`).

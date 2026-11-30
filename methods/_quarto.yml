@@ -13,12 +13,12 @@ book:
   date: last-modified
   chapters:
     - index.qmd
-    - part: "**Fase 1 — Apuramento (IMT)**"
+    - part: "**Fase 1 - Apuramento (IMT)**"
       chapters:
         - 01_preparacao_dados.qmd
         - 02_calculo_compensacoes.qmd
         - 03_reporte_imt.qmd
-    - part: "**Fase 2 — Repartição (Operadores)**"
+    - part: "**Fase 2 - Repartição (Operadores)**"
       chapters:
         - 04_reparticao_congelamento.qmd
         - 05_anexo_reparticao.qmd

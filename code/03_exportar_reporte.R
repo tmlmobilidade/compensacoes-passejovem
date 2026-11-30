@@ -378,7 +378,7 @@ exportar_reporte <- function(ano, mes, raiz = here_root()) {
   # Col 2: ENTIDADE EMISSORA DE TITULOS DE TRANSPORTE ("AT TML", "AT CASCAIS", "TOTAL")
   # Col 3: ANO (2026)
   # Col 4: MÊS (7)
-  # Col 5: COMPENSAÇÃO (euros) — preenchida com fórmulas abaixo
+  # Col 5: COMPENSAÇÃO (euros) - preenchida com fórmulas abaixo
   df_resumo <- data.frame(
     col1 = c("AML", "AML", NA_character_),
     col2 = c("AT TML", "AT CASCAIS", "TOTAL"),

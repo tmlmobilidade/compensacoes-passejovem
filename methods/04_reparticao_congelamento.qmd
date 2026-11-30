@@ -16,7 +16,7 @@ Os **operadores/autoridades** contemplados na matriz de repartição (`OPERADORE
 
 | Designação no Resumo (`OPERADORES_RESUMO`) | Código de Quota (`1_quotas_*.csv`) | Entidade / Operador |
 | :--- | :---: | :--- |
-| **`CP`** | `CP` | CP — Comboios de Portugal |
+| **`CP`** | `CP` | CP - Comboios de Portugal |
 | **`FT`** | `FT` | Fertagus |
 | **`TT`** | `TT` | Transtejo |
 | **`SL`** | `SL` | Soflusa |
@@ -103,7 +103,7 @@ A metodologia distingue duas fórmulas cumulativas (`fatores_congelamento()`), r
    * Para cada operador $j$:
    $$\text{Congelamento Navegante}_j = \text{Total Passes Navegante}_j \times F_{\text{Navegante}}$$
 
-2. **Congelamento dos Títulos Próprios / Outros Passes (`Congelamento Outros Passes` — `Complemento CM` e `Viver Cascais`)**:
+2. **Congelamento dos Títulos Próprios / Outros Passes (`Congelamento Outros Passes` - `Complemento CM` e `Viver Cascais`)**:
    * No caso dos títulos próprios, apenas em 2024 o congelamento resultou de imposição externa à respetiva Autoridade de Transportes, sendo esse efeito atualizado pelas taxas subsequentes:
    $$F_{\text{Outros}} = \text{TAT}_{2024} \times \prod_{y=2025}^{\text{ANO}} (1 + \text{TAT}_y)$$
    * Para cada operador $j$:

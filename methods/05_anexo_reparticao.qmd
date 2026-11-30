@@ -10,8 +10,8 @@ Este workbook incorpora **fórmulas nativas de Excel** em todas as células de r
 
 O ficheiro é gerado na pasta `data/<ano>_<mm>_<mes>/output/docs/` e contém duas folhas de cálculo nomeadas com o sufixo do mês (`<mes_abrev><aa>`, ex.: `jul26`):
 
-1. **Folha 1 — `<mes><aa>`** (ex.: `jul26`): *Distribuição da compensação Passe Jovem por título e operador (€) e Quotas (%)*;
-2. **Folha 2 — `<mes><aa>_resumo_congelamento`** (ex.: `jul26_resumo_congelamento`): *Resumo por Operador e Congelamento Tarifário — TAT (€)*.
+1. **Folha 1 - `<mes><aa>`** (ex.: `jul26`): *Distribuição da compensação Passe Jovem por título e operador (€) e Quotas (%)*;
+2. **Folha 2 - `<mes><aa>_resumo_congelamento`** (ex.: `jul26_resumo_congelamento`): *Resumo por Operador e Congelamento Tarifário - TAT (€)*.
 
 ---
 
@@ -19,7 +19,7 @@ O ficheiro é gerado na pasta `data/<ano>_<mm>_<mes>/output/docs/` e contém dua
 
 A Folha 1 encontra-se organizada lado a lado em dois blocos separados pela coluna `X` (em branco):
 
-### Bloco Esquerdo (Colunas `A:W`) — Dados e Compensações
+### Bloco Esquerdo (Colunas `A:W`) - Dados e Compensações
 
 * **Colunas de Identificação e Procura (`A:L`)**:
   * `A:B`: `ano` e `mês`;
@@ -29,7 +29,7 @@ A Folha 1 encontra-se organizada lado a lado em dois blocos separados pela colun
 * **Colunas dos 11 Operadores (`M:W`)**:
   * `CP`, `FT`, `TT`, `SL`, `ML`, `MTS`, `Carris`, `TCB`, `AT Cascais`, `AT TML - CM` e `BT Oeste`.
 
-### Bloco Direito (Colunas `Y:AI`) — Matriz de Quotas (%)
+### Bloco Direito (Colunas `Y:AI`) - Matriz de Quotas (%)
 
 * Apresenta, para as mesmas linhas de título e pela mesma ordem dos 11 operadores, a **Quota (%) por título e operador**:
   * Nas linhas de **Passes Navegante** (`linhas 5 a 8`): contém os valores exatos em vírgula flutuante (não arredondados) lidos de `1_quotas_<mes><aa>.csv`, formatados visualmente a 4 casas decimais (`0,0000%`);
@@ -51,12 +51,12 @@ A Folha 1 encontra-se organizada lado a lado em dois blocos separados pela colun
 
 A Folha 2 sintetiza os montantes devidos aos operadores (linhas 6 a 15, com **`TT`** e **`SL`** agregados numa única linha **`TT SL`**) e o total global (linha 16), dividindo-se visualmente em duas secções cromáticas:
 
-1. **Secção Dourada (`Colunas D:F`) — Compensação Passe Jovem (€)**:
+1. **Secção Dourada (`Colunas D:F`) - Compensação Passe Jovem (€)**:
    * **Coluna `D` (`Passes Navegante`)**: referencia diretamente a linha `Total Passes Navegante` (`linha 11`) da Folha 1 para cada operador (`='jul26'!M11` até `='jul26'!W11`, sendo `='jul26'!O11+'jul26'!P11` para `TT SL`);
    * **Coluna `E` (`Outros Passes`)**: referencia a linha `Total Outros Passes` (`linha 12`) da Folha 1 (`='jul26'!M12` até `='jul26'!W12`, sendo `='jul26'!O12+'jul26'!P12` para `TT SL`);
    * **Coluna `F` (`TOTAL`)**: referencia diretamente a linha `Total` (`linha 13`, já arredondada a 2 casas decimais) da Folha 1 (`='jul26'!M13` até `='jul26'!W13`, sendo `='jul26'!O13+'jul26'!P13` para `TT SL`).
 
-2. **Secção Cinzenta (`Colunas G:I`) — Compensação por Congelamento Tarifário - TAT (€)**:
+2. **Secção Cinzenta (`Colunas G:I`) - Compensação por Congelamento Tarifário - TAT (€)**:
    * **Coluna `G` (`Congelamento Passes Navegante`)**: multiplica a coluna `D` pelo fator cumulativo Navegante na célula `$I$20` (`=D<row>*$I$20`);
    * **Coluna `H` (`Congelamento Outros Passes`)**: multiplica a coluna `E` pelo fator cumulativo de Outros Passes na célula `$I$21` (`=E<row>*$I$21`);
    * **Coluna `I` (`Congelamento TOTAL`)**: soma do congelamento arredondada a 2 casas decimais (`=ROUND(G<row>+H<row>, 2)`, com eventual ajuste de $\pm 0{,}01\text{ €}$ pelo Método dos Maiores Restos para que a soma das 10 linhas iguale o total exato).
@@ -74,8 +74,8 @@ Na Folha 1 (repartição por título e quotas), os operadores **TT** e **SL** ap
 Na parte inferior da Folha 2 é inserido um quadro auto-contido com os parâmetros da Taxa de Atualização Tarifária:
 
 * **Colunas `A:C` (`Linhas 20 a 22`)**: série histórica anual de taxas TAT lida de `tat.csv` (`2024`, `2025`, `2026`);
-* **Célula `I20` (`Fator Cumulativo — Congelamento Passes Navegante`)**: calculada dinamicamente pela fórmula Excel `=(1+C20)*(1+C21)*(1+C22)-1`;
-* **Célula `I21` (`Fator Cumulativo — Congelamento Outros Passes`)**: calculada dinamicamente pela fórmula Excel `=C20*(1+C21)*(1+C22)`.
+* **Célula `I20` (`Fator Cumulativo - Congelamento Passes Navegante`)**: calculada dinamicamente pela fórmula Excel `=(1+C20)*(1+C21)*(1+C22)-1`;
+* **Célula `I21` (`Fator Cumulativo - Congelamento Outros Passes`)**: calculada dinamicamente pela fórmula Excel `=C20*(1+C21)*(1+C22)`.
 
 ::: {.callout-tip}
 ## Formatação Condicional de Zeros

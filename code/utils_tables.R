@@ -1,6 +1,6 @@
 # =============================================================================
-# utils_tables.R — Funções auxiliares de formatação de tabelas (tinytable)
-# Distribuição de Receitas Navegante — TML
+# utils_tables.R - Funções auxiliares de formatação de tabelas (tinytable)
+# Distribuição de Receitas Navegante - TML
 # =============================================================================
 
 suppressPackageStartupMessages({

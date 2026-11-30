@@ -1,6 +1,6 @@
 # Introdução e Visão Geral {.unnumbered}
 
-Este manual documenta o procedimento metodológico e operacional gerido pela **TML — Transportes Metropolitanos de Lisboa** para o **apuramento mensal das compensações financeiras pela disponibilização dos passes gratuitos para jovens** (a reportar ao **IMT, I. P.**) e para a subsequente **repartição dessas compensações e do congelamento tarifário (TAT)** pelos operadores e autoridades de transportes da Área Metropolitana de Lisboa (AML).
+Este manual documenta o procedimento metodológico e operacional gerido pela **TML - Transportes Metropolitanos de Lisboa** para o **apuramento mensal das compensações financeiras pela disponibilização dos passes gratuitos para jovens** (a reportar ao **IMT, I. P.**) e para a subsequente **repartição dessas compensações e do congelamento tarifário (TAT)** pelos operadores e autoridades de transportes da Área Metropolitana de Lisboa (AML).
 
 O modelo implementado em **R** reproduz as regras estipuladas na Portaria n.º 7-A/2024 [-@Portaria7A2024], com as alterações introduzidas pela Portaria n.º 307-A/2024/1 [-@Portaria307A2024] e pela Portaria n.º 287/2026/1 [-@Portaria287_2026], bem como os critérios de repartição estabelecidos no Regulamento da AML n.º 278-A/2019 [-@Regulamento278A2019], na redação conferida pelo Regulamento n.º 1362-C/2023 [-@Regulamento1362C2023].
 
@@ -22,7 +22,7 @@ De acordo com a legislação aplicável, são abrangidos pelo regime de gratuiti
 
 O valor da compensação mensal por cada passe gratuito para jovens com registo de validações é determinado em função da tarifa de venda ao público do título de referência ($\text{Preço}_{\text{base}}$) e do número de validações efetuadas no mês ($n_{\text{val}}$):
 
-* **a) Nas Áreas Metropolitanas (AM)** — regra aplicável à AML (`THRESHOLD_VAL = 20`, `PCT_VAL = 0.05`):
+* **a) Nas Áreas Metropolitanas (AM)** - regra aplicável à AML (`THRESHOLD_VAL = 20`, `PCT_VAL = 0.05`):
   * i) Cada validação corresponde a **$5\%$ do valor do título de referência**, pagando-se esse valor multiplicado pelo número de validações realizadas até se atingir **20 validações**:
     $$\text{Compensação} = 0{,}05 \times \text{Preço}_{\text{base}} \times n_{\text{val}}, \quad \text{se } 1 \le n_{\text{val}} < 20$$
   * ii) Atingidas **20 validações, inclusive**, é pago o valor do título de referência por inteiro:
@@ -54,12 +54,12 @@ O procedimento documentado neste livro aplica-se aos meses **a partir de julho d
 
 O procedimento mensal encontra-se estruturado em **duas fases sequenciais**, que podem ser executadas de forma conjunta ou independente através das flags `RUN_FASE1` e `RUN_FASE2` em [`code/00_config.R`](../code/00_config.R):
 
-1. **Fase 1 — Apuramento Mensal (IMT)**:
+1. **Fase 1 - Apuramento Mensal (IMT)**:
    * Processa os ficheiros de validações do DITS/ITS, da AT Cascais e do Complemento CP Azambuja;
    * Aplica limpezas, repescagem de NIFs e correções manuais, agrega as validações por titular (`comNIF` e `semNIF`) e calcula a compensação individual;
    * Exporta as listas de auditoria/verificação, preenche o **Reporte Oficial Excel v2** para o IMT e gera os documentos da 1.ª fase (`informacao1`, `oficio1` e `metodologia1`).
 
-2. **Fase 2 — Repartição pelos Operadores e Congelamento Tarifário**:
+2. **Fase 2 - Repartição pelos Operadores e Congelamento Tarifário**:
    * Executada após a conclusão da Fase 1 e assim que o ficheiro mensal de quotas dinâmicas (`1_quotas_<mes><aa>.csv`) se encontra apurado no repositório [`Compensacoes`](https://github.com/tmlmobilidade/compensacoes-navegante);
    * Decompõe a compensação por título nas três componentes (**Passes Navegante**, **Complemento CM** e **Viver Cascais**), reparte a componente Navegante pelos **11 operadores/autoridades** e estima o **Congelamento Tarifário (TAT)**;
    * Gera o livro Excel oficial **Anexo II de Repartição** (com fórmulas dinâmicas) e compila os documentos da 2.ª fase (`metodologia2` / Anexo I, `informacao2` e `oficio2`).
@@ -93,7 +93,7 @@ flowchart TD
     %% -------------------------------------------------------------------------
     %% 2. FASE 1 - APURAMENTO MENSAL (IMT)
     %% -------------------------------------------------------------------------
-    subgraph FASE1["2. Fase 1 — Apuramento Mensal (IMT)"]
+    subgraph FASE1["2. Fase 1 - Apuramento Mensal (IMT)"]
         direction TB
         P01["**01_preparar_dados.R**<br/>- Combinação ITS + Cascais + Azambuja<br/>- Repescagem NIF e exclusão LX-BT<br/>- Conversão Perfil Criança (Nav. 12)<br/>- Correções manuais e recálculo de idade<br/>→ limpos_preagregacao.csv"]
         P02["**02_calcular_compensacoes.R**<br/>- Agregação por titular (comNIF / semNIF)<br/>- Adição de validações Azambuja<br/>- Regra AML (5% até 20 val.)<br/>- Controlo de idade, documentos e validações (≥200)<br/>→ comNIF.csv, semNIF.csv, a_verificar.csv, validacoes_mais200.csv"]
@@ -106,7 +106,7 @@ flowchart TD
     %% -------------------------------------------------------------------------
     %% 3. FASE 2 - REPARTIÇÃO PELOS OPERADORES
     %% -------------------------------------------------------------------------
-    subgraph FASE2["3. Fase 2 — Repartição pelos Operadores e TAT"]
+    subgraph FASE2["3. Fase 2 - Repartição pelos Operadores e TAT"]
         direction TB
         P04["**04_estimar_compensacao_operadores.R**<br/>- Agregação por título e cruzamento com titulos.csv<br/>- Decomposição: Navegante / Complemento CM / Cascais<br/>- Repartição pelos 11 operadores (Quotas PKM)<br/>- Estimativa Congelamento Tarifário (TAT)<br/>→ passejovem_resumo.csv, passejovem_congelamento.csv"]
         P05["**05_exportar_anexo_reparticao.R**<br/>- Construção do Workbook<br/>- Folha 1: Distribuição e Quotas<br/>- Folha 2: Resumo Operadores e Congelamento<br/>→ AnexoII_reparticao.xlsx"]

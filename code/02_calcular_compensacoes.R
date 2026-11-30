@@ -88,7 +88,7 @@ agregar_grupo <- function(ticket_operator_code, ticket_code, ticket_name,
 
   nome_dist <- calc_nome_dist(ticket_name_new)
 
-  # Número total de validações (soma do grupo + eventual Azambuja — juntado depois)
+  # Número total de validações (soma do grupo + eventual Azambuja - juntado depois)
   nv      <- sum(count_val)
   ptb_num <- as.numeric(ptb_new)
 
@@ -203,7 +203,7 @@ agregar_por_grupo <- function(dt, por = c("fiscal", "card")) {
 
 
   # ── Casos com múltiplos bilhetes (≈5% dos dados) ──────────────────────────
-  # Processado por grupo — mais lento mas necessário para lógica correcta
+  # Processado por grupo - mais lento mas necessário para lógica correcta
   dt_multi <- dt[get(key) %in% keys_multi]
 
   if (nrow(dt_multi) > 0) {

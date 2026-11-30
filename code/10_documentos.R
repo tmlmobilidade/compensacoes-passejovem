@@ -1,6 +1,6 @@
 # =============================================================================
-# 10_documentos.R — Renderiza relatórios em Typst (PDF) e Word (DOCX)
-# Passe Gratuito para Jovens — TML
+# 10_documentos.R - Renderiza relatórios em Typst (PDF) e Word (DOCX)
+# Passe Gratuito para Jovens - TML
 #
 # Uso (linha de comandos):
 #   Rscript code/10_documentos.R              # usa parâmetros de doc_params.R
@@ -96,14 +96,14 @@ render_qmd_doc <- function(qmd_name, ano = ANO, mes = MES, raiz = here_root(),
 render_documentos <- function(ano = ANO, mes = MES, raiz = here_root(),
                               run_fase1 = isTRUE(get0("RUN_FASE1", ifnotfound = TRUE)),
                               run_fase2 = isTRUE(get0("RUN_FASE2", ifnotfound = FALSE))) {
-  # Fase 1 — Apuramento mensal (IMT) (quando RUN_FASE1 = TRUE)
+  # Fase 1 - Apuramento mensal (IMT) (quando RUN_FASE1 = TRUE)
   if (isTRUE(run_fase1)) {
     render_qmd_doc("informacao1.qmd",  ano = ano, mes = mes, raiz = raiz)
     render_qmd_doc("oficio1.qmd",      ano = ano, mes = mes, raiz = raiz)
     render_qmd_doc("metodologia1.qmd", ano = ano, mes = mes, raiz = raiz, render_docx = FALSE)
   }
 
-  # Fase 2 — Repartição pelos operadores e congelamento (quando RUN_FASE2 = TRUE)
+  # Fase 2 - Repartição pelos operadores e congelamento (quando RUN_FASE2 = TRUE)
   if (isTRUE(run_fase2)) {
     render_qmd_doc("metodologia2.qmd", ano = ano, mes = mes, raiz = raiz, render_docx = FALSE, out_name = "AnexoI_metodologia")
     render_qmd_doc("informacao2.qmd", ano = ano, mes = mes, raiz = raiz) 

@@ -8,40 +8,40 @@ A etapa documental do procedimento é assegurada pelo script [`code/10_documento
 
 A geração documental acompanha as duas fases do procedimento mensal:
 
-### Documentos da Fase 1 — Apuramento Mensal (IMT)
+### Documentos da Fase 1 - Apuramento Mensal (IMT)
 
 Renderizados quando `RUN_FASE1 = TRUE`:
 
-1. **Informação 1 — Apuramento Mensal para o IMT** ([`code/informacao1.qmd`](../code/informacao1.qmd)):
+1. **Informação 1 - Apuramento Mensal para o IMT** ([`code/informacao1.qmd`](../code/informacao1.qmd)):
    * **Ficheiros gerados**: `<ano>_<mm>_informacao1.pdf` e `<ano>_<mm>_informacao1.docx`;
    * **Destinatário**: Conselho de Administração da TML (`doc-tipo: interno`);
    * **Conteúdo**: enquadramento legal, síntese do apuramento mensal (registos brutos, exclusões, utilizadores `comNIF`/`semNIF`, validações e compensação por título e entidade emissora), evolução mensal e homóloga, ponto de situação dos pagamentos da ETF (incluindo pagamentos convencionais por conta ao abrigo da Portaria n.º 287/2026/1 [-@Portaria287_2026]) e proposta de envio ao IMT.
 
-2. **Ofício 1 — Comunicação Mensal ao IMT** ([`code/oficio1.qmd`](../code/oficio1.qmd)):
+2. **Ofício 1 - Comunicação Mensal ao IMT** ([`code/oficio1.qmd`](../code/oficio1.qmd)):
    * **Ficheiros gerados**: `<ano>_<mm>_oficio1.pdf` e `<ano>_<mm>_oficio1.docx`;
    * **Destinatário**: Conselho Diretivo do IMT, I. P. (`doc-tipo: externo`);
    * **Conteúdo**: ofício formal de remessa do reporte mensal (`<ano>_<mm>_reporte_AML_IMT.xlsx`) e da respetiva Nota Metodológica.
 
-3. **Anexo — Nota Metodológica (Fase 1)** ([`code/metodologia1.qmd`](../code/metodologia1.qmd)):
+3. **Anexo - Nota Metodológica (Fase 1)** ([`code/metodologia1.qmd`](../code/metodologia1.qmd)):
    * **Ficheiro gerado**: `<ano>_<mm>_metodologia1.pdf`;
    * **Destinatário**: IMT, I. P. (`doc-tipo: externo`);
    * **Conteúdo**: descrição metodológica do apuramento, títulos elegíveis, contabilização de validações, quadros resumo do mês, tabela e gráfico de evolução desde janeiro de 2024 e quadro resumo de pagamentos solicitados e recebidos no ano corrente.
 
-### Documentos da Fase 2 — Repartição pelos Operadores e Congelamento
+### Documentos da Fase 2 - Repartição pelos Operadores e Congelamento
 
 Renderizados quando `RUN_FASE2 = TRUE` (requerem que os scripts da Fase 1 já tenham sido executados):
 
-4. **Anexo I — Nota Metodológica de Apuramento e Repartição** ([`code/metodologia2.qmd`](../code/metodologia2.qmd)):
+4. **Anexo I - Nota Metodológica de Apuramento e Repartição** ([`code/metodologia2.qmd`](../code/metodologia2.qmd)):
    * **Ficheiro gerado**: `<ano>_<mm>_AnexoI_metodologia.pdf`;
    * **Destinatário**: Operadores de Transporte e Autoridades de Transportes (`doc-tipo: externo`);
    * **Conteúdo**: nota metodológica completa que integra o apuramento mensal remetido ao IMT com a metodologia de repartição pelos operadores (quotas dinâmicas PKM referenciadas pelo ofício Navegante `numero_oficio1_navegante`) e as fórmulas de cálculo do congelamento tarifário (TAT) para Passes Navegante e Outros Passes.
 
-5. **Informação 2 — Repartição de Compensações pelos Operadores** ([`code/informacao2.qmd`](../code/informacao2.qmd)):
+5. **Informação 2 - Repartição de Compensações pelos Operadores** ([`code/informacao2.qmd`](../code/informacao2.qmd)):
    * **Ficheiros gerados**: `<ano>_<mm>_informacao2.pdf` e `<ano>_<mm>_informacao2.docx`;
    * **Destinatário**: Conselho de Administração da TML (`doc-tipo: interno`);
    * **Conteúdo**: proposta interna de aprovação da repartição das compensações Passe Jovem e do Congelamento Tarifário pelos 11 operadores/autoridades, bem como dos pagamentos a efetuar em função das verbas transferidas pela ETF.
 
-6. **Ofício 2 — Comunicação de Repartição aos Operadores** ([`code/oficio2.qmd`](../code/oficio2.qmd)):
+6. **Ofício 2 - Comunicação de Repartição aos Operadores** ([`code/oficio2.qmd`](../code/oficio2.qmd)):
    * **Ficheiros gerados**: `<ano>_<mm>_oficio2.pdf` e `<ano>_<mm>_oficio2.docx`;
    * **Destinatário**: Operadores e Autoridades de Transportes da AML (`doc-tipo: externo`);
    * **Conteúdo**: comunicação formal dos valores apurados de compensação Passe Jovem e de congelamento tarifário, acompanhada pelo **Anexo I** (`AnexoI_metodologia.pdf`) e pelo **Anexo II** (`AnexoII_reparticao.xlsx`).

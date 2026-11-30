@@ -43,7 +43,7 @@ O script [`code/01_preparar_dados.R`](../code/01_preparar_dados.R) executa seque
 
 * **Normalização inicial** (`normalizar_nif()`): valores vazios `""`, `"0"` ou `"NA"` no campo `fiscal_number` são convertidos para `NA_character_`.
 * **Repescagem de NIFs em falta**: no âmbito de auditorias e pedidos de esclarecimento anteriores, foi constituída uma base cumulativa de correspondência entre números de série de cartões e NIFs (`data/auxiliar/nif_repescagem.csv`), que inclui a coluna `ano_mes` (ex.: `202412` para a base original de 2024, `202608` para os NIFs recuperados no apuramento de agosto de 2026).
-* **Reprodutibilidade temporal e bloqueio mensal (`input/auxiliar_lock/`)**: ao processar um determinado mês `(ano, mes)`, o pipeline verifica primeiro se existe um snapshot bloqueado em `data/<ano>_<mm>_<mes>/input/auxiliar_lock/nif_repescagem.csv` (`caminho_auxiliar()`) e filtra apenas os registos com `ano_mes <= ano * 100 + mes` (`filtrar_ate_ano_mes()`). Deste modo, novos NIFs adicionados em meses seguintes nunca alteram retroativamente os resultados de meses já fechados (ver [**Anexo — Procedimento Temporário de Repescagem de NIF**](anexo_repescagem_nif.qmd)).
+* **Reprodutibilidade temporal e bloqueio mensal (`input/auxiliar_lock/`)**: ao processar um determinado mês `(ano, mes)`, o pipeline verifica primeiro se existe um snapshot bloqueado em `data/<ano>_<mm>_<mes>/input/auxiliar_lock/nif_repescagem.csv` (`caminho_auxiliar()`) e filtra apenas os registos com `ano_mes <= ano * 100 + mes` (`filtrar_ate_ano_mes()`). Deste modo, novos NIFs adicionados em meses seguintes nunca alteram retroativamente os resultados de meses já fechados (ver [**Anexo - Procedimento Temporário de Repescagem de NIF**](anexo_repescagem_nif.qmd)).
 * O pipeline cruza todos os registos por `card_serial_number` e preenche o `fiscal_number` **apenas onde este se encontra ausente (`NA`)**, preservando sempre o NIF original quando já existe (`coalesce(fiscal_number, fiscal_number_rep)`).
 * A mesma regra de repescagem é aplicada à tabela do **Complemento Azambuja** (`dt_az`).
 
@@ -79,7 +79,7 @@ ref_date <- as.Date(sprintf("%d-%02d-01", ano, mes)) - days(1)
 age      <- as.integer((birth_date %--% ref_date) / years(1))
 ```
 
-Deste modo, todos os jovens que completam anos durante o mês de referência (incluindo no dia 1 do mês) mantêm a idade que tinham à entrada do mês — garantindo automaticamente que quem completa 24 ou 25 anos em qualquer dia do mês preserva a elegibilidade de 23 ou 24 anos até ao final desse mês.
+Deste modo, todos os jovens que completam anos durante o mês de referência (incluindo no dia 1 do mês) mantêm a idade que tinham à entrada do mês - garantindo automaticamente que quem completa 24 ou 25 anos em qualquer dia do mês preserva a elegibilidade de 23 ou 24 anos até ao final desse mês.
 
 Em seguida, corrige-se apenas o **limite inferior** de elegibilidade:
 
