@@ -190,7 +190,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Fase 1 — Apuramento (IMT)</strong></span></a>
+ <span class="menu-text"><strong>Fase 1 - Apuramento (IMT)</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -219,7 +219,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Fase 2 — Repartição (Operadores)</strong></span></a>
+ <span class="menu-text"><strong>Fase 2 - Repartição (Operadores)</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -301,15 +301,15 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#fase-1-preparação-e-apuramento-mensal-imt" id="toc-fase-1-preparação-e-apuramento-mensal-imt" class="nav-link active" data-scroll-target="#fase-1-preparação-e-apuramento-mensal-imt">🗓️ Fase 1 — Preparação e Apuramento Mensal (IMT)</a>
+  <li><a href="#fase-1---preparação-e-apuramento-mensal-imt" id="toc-fase-1---preparação-e-apuramento-mensal-imt" class="nav-link active" data-scroll-target="#fase-1---preparação-e-apuramento-mensal-imt">🗓️ Fase 1 - Preparação e Apuramento Mensal (IMT)</a>
   <ul class="collapse">
   <li><a href="#criar-a-pasta-de-dados-do-mês-em-data" id="toc-criar-a-pasta-de-dados-do-mês-em-data" class="nav-link" data-scroll-target="#criar-a-pasta-de-dados-do-mês-em-data">1. Criar a pasta de dados do mês (em <code>data/</code>)</a></li>
   <li><a href="#colocar-os-ficheiros-de-input-na-pasta-input" id="toc-colocar-os-ficheiros-de-input-na-pasta-input" class="nav-link" data-scroll-target="#colocar-os-ficheiros-de-input-na-pasta-input">2. Colocar os ficheiros de input na pasta <code>input/</code></a></li>
   <li><a href="#rever-e-atualizar-os-ficheiros-auxiliares-dataauxiliar" id="toc-rever-e-atualizar-os-ficheiros-auxiliares-dataauxiliar" class="nav-link" data-scroll-target="#rever-e-atualizar-os-ficheiros-auxiliares-dataauxiliar">3. Rever e atualizar os ficheiros auxiliares (<code>data/auxiliar/</code>)</a></li>
-  <li><a href="#executar-os-cálculos-da-fase-1-e-auditar-listas-de-verificação" id="toc-executar-os-cálculos-da-fase-1-e-auditar-listas-de-verificação" class="nav-link" data-scroll-target="#executar-os-cálculos-da-fase-1-e-auditar-listas-de-verificação">4. Executar os cálculos da Fase 1 (e auditar listas de verificação)</a></li>
+  <li><a href="#configurar-o-mês-em-00_config.r-e-executar-os-cálculos-da-fase-1" id="toc-configurar-o-mês-em-00_config.r-e-executar-os-cálculos-da-fase-1" class="nav-link" data-scroll-target="#configurar-o-mês-em-00_config.r-e-executar-os-cálculos-da-fase-1">4. Configurar o mês em <code>00_config.R</code> e executar os cálculos da Fase 1</a></li>
   <li><a href="#atualizar-referências-e-parâmetros-documentais-doc_params.r" id="toc-atualizar-referências-e-parâmetros-documentais-doc_params.r" class="nav-link" data-scroll-target="#atualizar-referências-e-parâmetros-documentais-doc_params.r">5. Atualizar referências e parâmetros documentais (<code>doc_params.R</code>)</a></li>
   </ul></li>
-  <li><a href="#fase-2-repartição-pelos-operadores-e-congelamento-tarifário" id="toc-fase-2-repartição-pelos-operadores-e-congelamento-tarifário" class="nav-link" data-scroll-target="#fase-2-repartição-pelos-operadores-e-congelamento-tarifário">🚌 Fase 2 — Repartição pelos Operadores e Congelamento Tarifário</a>
+  <li><a href="#fase-2---repartição-pelos-operadores-e-congelamento-tarifário" id="toc-fase-2---repartição-pelos-operadores-e-congelamento-tarifário" class="nav-link" data-scroll-target="#fase-2---repartição-pelos-operadores-e-congelamento-tarifário">🚌 Fase 2 - Repartição pelos Operadores e Congelamento Tarifário</a>
   <ul class="collapse">
   <li><a href="#verificar-os-pré-requisitos-em-compensacoes" id="toc-verificar-os-pré-requisitos-em-compensacoes" class="nav-link" data-scroll-target="#verificar-os-pré-requisitos-em-compensacoes">1. Verificar os pré-requisitos em <code>Compensacoes</code></a></li>
   <li><a href="#executar-a-fase-2-e-gerar-o-anexo-ii-e-documentos" id="toc-executar-a-fase-2-e-gerar-o-anexo-ii-e-documentos" class="nav-link" data-scroll-target="#executar-a-fase-2-e-gerar-o-anexo-ii-e-documentos">2. Executar a Fase 2 e gerar o Anexo II e Documentos</a></li>
@@ -348,8 +348,8 @@ window.Quarto = {
 
 <p>Este anexo apresenta o guia prático passo a passo e a checklist operacional para preparar e executar um novo mês de apuramento e repartição do <strong>Passe Gratuito para Jovens</strong>.</p>
 <hr>
-<section id="fase-1-preparação-e-apuramento-mensal-imt" class="level2">
-<h2 class="anchored" data-anchor-id="fase-1-preparação-e-apuramento-mensal-imt">🗓️ Fase 1 — Preparação e Apuramento Mensal (IMT)</h2>
+<section id="fase-1---preparação-e-apuramento-mensal-imt" class="level2">
+<h2 class="anchored" data-anchor-id="fase-1---preparação-e-apuramento-mensal-imt">🗓️ Fase 1 - Preparação e Apuramento Mensal (IMT)</h2>
 <p>Seguir rigorosamente estes passos pela ordem indicada:</p>
 <section id="criar-a-pasta-de-dados-do-mês-em-data" class="level3">
 <h3 class="anchored" data-anchor-id="criar-a-pasta-de-dados-do-mês-em-data">1. Criar a pasta de dados do mês (em <code>data/</code>)</h3>
@@ -415,11 +415,13 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="rever-e-atualizar-os-ficheiros-auxiliares-dataauxiliar">3. Rever e atualizar os ficheiros auxiliares (<code>data/auxiliar/</code>)</h3>
 <p>Se tiverem sido recebidas novas correções de NIF, datas de nascimento ou exceções de documentos de identificação validadas pelo Departamento de Clientes, atualizar os ficheiros em <code>data/auxiliar/</code> (ver detalhes em <a href="./anexo_auxiliares.html"><strong>Tabelas Auxiliares e Dependências</strong></a>).</p>
 </section>
-<section id="executar-os-cálculos-da-fase-1-e-auditar-listas-de-verificação" class="level3">
-<h3 class="anchored" data-anchor-id="executar-os-cálculos-da-fase-1-e-auditar-listas-de-verificação">4. Executar os cálculos da Fase 1 (e auditar listas de verificação)</h3>
-<p>Configurar em <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/00_config.R"><code>code/00_config.R</code></a> <code>RUN_FASE1 &lt;- TRUE</code> e <code>RUN_FASE2 &lt;- FALSE</code> (ou passar como argumentos a <code>run_pipeline()</code>) e correr:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/99_run_pipeline.R"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>(<span class="at">ano =</span> <span class="dv">2026</span>, <span class="at">meses =</span> <span class="dv">8</span>, <span class="at">run_fase1 =</span> <span class="cn">TRUE</span>, <span class="at">run_fase2 =</span> <span class="cn">FALSE</span>, <span class="at">render_docs =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="configurar-o-mês-em-00_config.r-e-executar-os-cálculos-da-fase-1" class="level3">
+<h3 class="anchored" data-anchor-id="configurar-o-mês-em-00_config.r-e-executar-os-cálculos-da-fase-1">4. Configurar o mês em <code>00_config.R</code> e executar os cálculos da Fase 1</h3>
+<p>Em <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/00_config.R"><code>code/00_config.R</code></a>, definir <code>ANO</code> e <code>MES</code> (único local onde se indica o mês a processar), bem como <code>RUN_FASE1 &lt;- TRUE</code>, <code>RUN_FASE2 &lt;- FALSE</code> e <code>RENDER_DOCS &lt;- FALSE</code>, e correr na linha de comandos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ou na consola R:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/99_run_pipeline.R"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>(<span class="at">run_fase1 =</span> <span class="cn">TRUE</span>, <span class="at">run_fase2 =</span> <span class="cn">FALSE</span>, <span class="at">render_docs =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Após esta primeira execução:</p>
 <ol type="1">
 <li>Inspecionar os ficheiros gerados em <code>output/</code>:
@@ -435,16 +437,17 @@ window.Quarto = {
 <section id="atualizar-referências-e-parâmetros-documentais-doc_params.r" class="level3">
 <h3 class="anchored" data-anchor-id="atualizar-referências-e-parâmetros-documentais-doc_params.r">5. Atualizar referências e parâmetros documentais (<code>doc_params.R</code>)</h3>
 <ol type="1">
-<li>Registar os números de documento (<code>numero_informacao1</code> e <code>numero_oficio1</code> para <code>tipo = "passejovem"</code>) em <code>Compensacoes/lists/documents_nr.csv</code>;</li>
-<li>Editar <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/doc_params.R"><code>code/doc_params.R</code></a> com <code>ANO</code>, <code>MES</code>, <code>mes_nome</code>, <code>meses_pagos_ano_atual</code> e os dados dos pagamentos da ETF;</li>
-<li>Gerar os documentos da Fase 1 (<code>informacao1</code>, <code>oficio1</code> e <code>metodologia1</code>):</li>
+<li>Registar os números de documento (<code>numero_informacao1</code> e <code>numero_oficio1</code> para <code>group = "passejovem"</code>) em <code>Compensacoes/lists/documents_nr.csv</code>;</li>
+<li>Editar <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/doc_params.R"><code>code/doc_params.R</code></a> apenas com <code>meses_pagos_ano_atual</code> e os dados dos pagamentos da ETF (<code>ANO</code>, <code>MES</code> e <code>mes_nome</code> são lidos automaticamente de <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/00_config.R"><code>code/00_config.R</code></a>);</li>
+<li>Gerar os documentos da Fase 1 (<code>informacao1</code>, <code>oficio1</code> e <code>metodologia1</code>), ativando <code>RENDER_DOCS &lt;- TRUE</code> em <code>00_config.R</code> ou correndo diretamente:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">render_documentos</span>(<span class="at">ano =</span> <span class="dv">2026</span>, <span class="at">mes =</span> <span class="dv">8</span>, <span class="at">run_fase1 =</span> <span class="cn">TRUE</span>, <span class="at">run_fase2 =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>10_documentos<span class="op">.</span><span class="fu">R</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">render_documentos</span>(<span class="at">run_fase1 =</span> <span class="cn">TRUE</span>, <span class="at">run_fase2 =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
-<section id="fase-2-repartição-pelos-operadores-e-congelamento-tarifário" class="level2">
-<h2 class="anchored" data-anchor-id="fase-2-repartição-pelos-operadores-e-congelamento-tarifário">🚌 Fase 2 — Repartição pelos Operadores e Congelamento Tarifário</h2>
+<section id="fase-2---repartição-pelos-operadores-e-congelamento-tarifário" class="level2">
+<h2 class="anchored" data-anchor-id="fase-2---repartição-pelos-operadores-e-congelamento-tarifário">🚌 Fase 2 - Repartição pelos Operadores e Congelamento Tarifário</h2>
 <p>A Fase 2 é executada quando o apuramento mensal das <strong>quotas dinâmicas dos operadores</strong> (<code>1_quotas_&lt;mes&gt;&lt;aa&gt;.csv</code>) já se encontra concluído no repositório <code>Compensacoes</code>.</p>
 <section id="verificar-os-pré-requisitos-em-compensacoes" class="level3">
 <h3 class="anchored" data-anchor-id="verificar-os-pré-requisitos-em-compensacoes">1. Verificar os pré-requisitos em <code>Compensacoes</code></h3>
@@ -457,9 +460,11 @@ window.Quarto = {
 </section>
 <section id="executar-a-fase-2-e-gerar-o-anexo-ii-e-documentos" class="level3">
 <h3 class="anchored" data-anchor-id="executar-a-fase-2-e-gerar-o-anexo-ii-e-documentos">2. Executar a Fase 2 e gerar o Anexo II e Documentos</h3>
-<p>Por linha de comandos (se <code>RUN_FASE2 &lt;- TRUE</code> em <code>00_config.R</code>) ou diretamente no R:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/99_run_pipeline.R"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>(<span class="at">ano =</span> <span class="dv">2026</span>, <span class="at">meses =</span> <span class="dv">8</span>, <span class="at">run_fase1 =</span> <span class="cn">FALSE</span>, <span class="at">run_fase2 =</span> <span class="cn">TRUE</span>, <span class="at">render_docs =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Com <code>ANO</code> e <code>MES</code> já definidos em <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/00_config.R"><code>code/00_config.R</code></a> (e <code>RUN_FASE1 &lt;- FALSE</code>, <code>RUN_FASE2 &lt;- TRUE</code>, <code>RENDER_DOCS &lt;- TRUE</code>), correr por linha de comandos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ou diretamente no R:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/99_run_pipeline.R"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>(<span class="at">run_fase1 =</span> <span class="cn">FALSE</span>, <span class="at">run_fase2 =</span> <span class="cn">TRUE</span>, <span class="at">render_docs =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Validar na pasta <code>data/&lt;ano&gt;_&lt;mm&gt;_&lt;mes&gt;/output/</code>:</p>
 <ul>
 <li>Que a soma da compensação em <code>&lt;ano&gt;_&lt;mm&gt;_passejovem_resumo.csv</code> e na célula de total de <code>docs/&lt;ano&gt;_&lt;mm&gt;_AnexoII_reparticao.xlsx</code> coincide com o total reportado ao IMT na Fase 1;</li>
@@ -478,35 +483,41 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="comandos-rápidos-de-execução">🚀 Comandos Rápidos de Execução</h2>
 <section id="linha-de-comandos-powershell-terminal" class="level3">
 <h3 class="anchored" data-anchor-id="linha-de-comandos-powershell-terminal">Linha de Comandos (PowerShell / Terminal)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Processar um mês específico (respeita RUN_FASE1, RUN_FASE2 e RENDER_DOCS de 00_config.R):</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">7</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Processar vários meses em sequência:</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">5</span> <span class="dv">6</span> <span class="dv">7</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Processar todos os meses disponíveis em data/ para um ano:</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Executar apenas um passo isolado:</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>01_preparar_dados<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">7</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="dt">Rscript</span> code<span class="op">/</span>02_calcular_compensacoes<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">7</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="dt">Rscript</span> code<span class="op">/</span>03_exportar_reporte<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">7</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="dt">Rscript</span> code<span class="op">/</span>10_documentos<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">7</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forma recomendada: usa ANO, MES, RUN_FASE1, RUN_FASE2 e RENDER_DOCS de code/00_config.R</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Override explícito para um ou vários meses (sem alterar 00_config.R):</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">7</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="dt">Rscript</span> code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span> <span class="dv">5</span> <span class="dv">6</span> <span class="dv">7</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Processar todos os meses disponíveis em data/ para um ano:</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>99_run_pipeline<span class="op">.</span><span class="fu">R</span> <span class="dv">2026</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Executar apenas um passo isolado (usa ANO/MES de 00_config.R, ou aceitar &lt;ano&gt; &lt;mes&gt; como override):</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>01_preparar_dados<span class="op">.</span><span class="fu">R</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>02_calcular_compensacoes<span class="op">.</span><span class="fu">R</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>03_exportar_reporte<span class="op">.</span><span class="fu">R</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>04_estimar_compensacao_operadores<span class="op">.</span><span class="fu">R</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>05_exportar_anexo_reparticao<span class="op">.</span><span class="fu">R</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>Rscript code<span class="op">/</span>10_documentos<span class="op">.</span><span class="fu">R</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="consola-r" class="level3">
 <h3 class="anchored" data-anchor-id="consola-r">Consola R</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/99_run_pipeline.R"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Correr pipeline completo para um mês:</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>(<span class="at">ano =</span> <span class="dv">2026</span>, <span class="at">meses =</span> <span class="dv">7</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Correr passos individuais:</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">preparar_dados</span>(<span class="dv">2026</span>, <span class="dv">7</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">calcular_compensacoes</span>(<span class="dv">2026</span>, <span class="dv">7</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">exportar_reporte</span>(<span class="dv">2026</span>, <span class="dv">7</span>)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">estimar_compensacao_operadores</span>(<span class="dv">2026</span>, <span class="dv">7</span>)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">exportar_anexo_reparticao</span>(<span class="dv">2026</span>, <span class="dv">7</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">render_documentos</span>(<span class="dv">2026</span>, <span class="dv">7</span>, <span class="at">run_fase1 =</span> <span class="cn">TRUE</span>, <span class="at">run_fase2 =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/99_run_pipeline.R"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Correr pipeline completo para o ANO e MES definidos em code/00_config.R:</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Ou com override explícito de ano/meses:</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">run_pipeline</span>(<span class="at">ano =</span> <span class="dv">2026</span>, <span class="at">meses =</span> <span class="dv">7</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Correr passos individuais (usam ANO/MES de 00_config.R por omissão):</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">preparar_dados</span>()</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">calcular_compensacoes</span>()</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">exportar_reporte</span>()</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="fu">estimar_compensacao_operadores</span>()</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="fu">exportar_anexo_reparticao</span>()</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="fu">render_documentos</span>(<span class="at">run_fase1 =</span> <span class="cn">TRUE</span>, <span class="at">run_fase2 =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
@@ -526,6 +537,16 @@ window.Quarto = {
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>ANO</code></td>
+<td style="text-align: left;"><code>2026L</code></td>
+<td style="text-align: left;">Ano de referência do apuramento (único local de definição; sobreponível via variável de ambiente <code>ANO</code> ou argumento CLI)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>MES</code></td>
+<td style="text-align: left;"><code>9L</code></td>
+<td style="text-align: left;">Mês de referência (<code>1</code>–<code>12</code>, único local de definição; sobreponível via variável de ambiente <code>MES</code> ou argumento CLI; <code>mes_nome</code> é derivado automaticamente)</td>
+</tr>
 <tr class="odd">
 <td style="text-align: left;"><code>RUN_FASE1</code></td>
 <td style="text-align: left;"><code>TRUE</code></td>
@@ -580,7 +601,7 @@ window.Quarto = {
 <ol type="1">
 <li><label><input type="checkbox">Criar <code>data/&lt;ano&gt;_&lt;mm&gt;_&lt;mes&gt;/input/</code> e colocar o ficheiro <code>*PasseJovem*.xlsx</code> (ITS), <code>TML_&lt;mes&gt;&lt;ano&gt;.xlsx</code> (Cascais) e <code>idades23-1_F_AUX_PROFILE_CARDS_&lt;timestamp&gt;.csv</code> (perfis 127/130 sub23+1 exportados via <code>code/idades23-1.sql</code>).</label></li>
 <li><label><input type="checkbox">Atualizar <code>data/auxiliar/</code> caso existam novas correções de NIF/data de nascimento ou exceções de documentos.</label></li>
-<li><label><input type="checkbox">Correr a <strong>Fase 1</strong> (<code>run_fase1 = TRUE</code>, <code>run_fase2 = FALSE</code>).</label></li>
+<li><label><input type="checkbox">Definir <code>ANO</code> e <code>MES</code> em <code>code/00_config.R</code> e correr a <strong>Fase 1</strong> (<code>RUN_FASE1 &lt;- TRUE</code>, <code>RUN_FASE2 &lt;- FALSE</code>) via <code>Rscript code/99_run_pipeline.R</code>.</label></li>
 <li><label><input type="checkbox">Auditar <code>a_verificar.csv</code>, <code>validacoes_mais200.csv</code>, <code>age_nok.csv</code> e <code>documentos_estranhos_semNIF.csv</code>; se houver novas correções/exceções, atualizar <code>data/auxiliar/</code> e voltar a correr a Fase 1.</label></li>
 <li><label><input type="checkbox">Validar <code>docs/&lt;ano&gt;_&lt;mm&gt;_reporte_AML_IMT.xlsx</code>.</label></li>
 <li><label><input type="checkbox">Registar <code>numero_informacao1</code> e <code>numero_oficio1</code> em <code>Compensacoes/lists/documents_nr.csv</code>, atualizar <code>code/doc_params.R</code> e compilar <code>informacao1</code>, <code>oficio1</code> e <code>metodologia1</code>.</label></li>

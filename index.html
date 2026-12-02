@@ -178,7 +178,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Fase 1 — Apuramento (IMT)</strong></span></a>
+ <span class="menu-text"><strong>Fase 1 - Apuramento (IMT)</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -207,7 +207,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Fase 2 — Repartição (Operadores)</strong></span></a>
+ <span class="menu-text"><strong>Fase 2 - Repartição (Operadores)</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -329,7 +329,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data de Publicação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">27 de novembro de 2026</p>
+      <p class="date">2 de dezembro de 2026</p>
     </div>
   </div>
   
@@ -343,7 +343,7 @@ window.Quarto = {
 
 <section id="introdução-e-visão-geral" class="level1 unnumbered">
 <h1 class="unnumbered">Introdução e Visão Geral</h1>
-<p>Este manual documenta o procedimento metodológico e operacional gerido pela <strong>TML — Transportes Metropolitanos de Lisboa</strong> para o <strong>apuramento mensal das compensações financeiras pela disponibilização dos passes gratuitos para jovens</strong> (a reportar ao <strong>IMT, I. P.</strong>) e para a subsequente <strong>repartição dessas compensações e do congelamento tarifário (TAT)</strong> pelos operadores e autoridades de transportes da Área Metropolitana de Lisboa (AML).</p>
+<p>Este manual documenta o procedimento metodológico e operacional gerido pela <strong>TML - Transportes Metropolitanos de Lisboa</strong> para o <strong>apuramento mensal das compensações financeiras pela disponibilização dos passes gratuitos para jovens</strong> (a reportar ao <strong>IMT, I. P.</strong>) e para a subsequente <strong>repartição dessas compensações e do congelamento tarifário (TAT)</strong> pelos operadores e autoridades de transportes da Área Metropolitana de Lisboa (AML).</p>
 <p>O modelo implementado em <strong>R</strong> reproduz as regras estipuladas na Portaria n.º 7-A/2024 <span class="citation" data-cites="Portaria7A2024">(<a href="references.html#ref-Portaria7A2024" role="doc-biblioref">2024b</a>)</span>, com as alterações introduzidas pela Portaria n.º 307-A/2024/1 <span class="citation" data-cites="Portaria307A2024">(<a href="references.html#ref-Portaria307A2024" role="doc-biblioref">2024a</a>)</span> e pela Portaria n.º 287/2026/1 <span class="citation" data-cites="Portaria287_2026">(<a href="references.html#ref-Portaria287_2026" role="doc-biblioref">2026</a>)</span>, bem como os critérios de repartição estabelecidos no Regulamento da AML n.º 278-A/2019 <span class="citation" data-cites="Regulamento278A2019">(<a href="references.html#ref-Regulamento278A2019" role="doc-biblioref">2019</a>)</span>, na redação conferida pelo Regulamento n.º 1362-C/2023 <span class="citation" data-cites="Regulamento1362C2023">(<a href="references.html#ref-Regulamento1362C2023" role="doc-biblioref">2023</a>)</span>.</p>
 <hr>
 <section id="enquadramento-regulamentar" class="level2">
@@ -363,7 +363,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="regra-de-compensação-financeira-artigo-7.º">Regra de Compensação Financeira (Artigo 7.º)</h3>
 <p>O valor da compensação mensal por cada passe gratuito para jovens com registo de validações é determinado em função da tarifa de venda ao público do título de referência (<span class="math inline">\(\text{Preço}_{\text{base}}\)</span>) e do número de validações efetuadas no mês (<span class="math inline">\(n_{\text{val}}\)</span>):</p>
 <ul>
-<li><strong>a) Nas Áreas Metropolitanas (AM)</strong> — regra aplicável à AML (<code>THRESHOLD_VAL = 20</code>, <code>PCT_VAL = 0.05</code>):
+<li><strong>a) Nas Áreas Metropolitanas (AM)</strong> - regra aplicável à AML (<code>THRESHOLD_VAL = 20</code>, <code>PCT_VAL = 0.05</code>):
 <ul>
 <li><ol type="i">
 <li>Cada validação corresponde a <strong><span class="math inline">\(5\%\)</span> do valor do título de referência</strong>, pagando-se esse valor multiplicado pelo número de validações realizadas até se atingir <strong>20 validações</strong>: <span class="math display">\[\text{Compensação} = 0{,}05 \times \text{Preço}_{\text{base}} \times n_{\text{val}}, \quad \text{se } 1 \le n_{\text{val}} &lt; 20\]</span></li>
@@ -431,13 +431,13 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="arquitetura-em-duas-fases">Arquitetura em Duas Fases</h2>
 <p>O procedimento mensal encontra-se estruturado em <strong>duas fases sequenciais</strong>, que podem ser executadas de forma conjunta ou independente através das flags <code>RUN_FASE1</code> e <code>RUN_FASE2</code> em <a href="https://github.com/tmlmobilidade/compensacoes-passejovem/blob/main/code/00_config.R"><code>code/00_config.R</code></a>:</p>
 <ol type="1">
-<li><strong>Fase 1 — Apuramento Mensal (IMT)</strong>:
+<li><strong>Fase 1 - Apuramento Mensal (IMT)</strong>:
 <ul>
 <li>Processa os ficheiros de validações do DITS/ITS, da AT Cascais e do Complemento CP Azambuja;</li>
 <li>Aplica limpezas, repescagem de NIFs e correções manuais, agrega as validações por titular (<code>comNIF</code> e <code>semNIF</code>) e calcula a compensação individual;</li>
 <li>Exporta as listas de auditoria/verificação, preenche o <strong>Reporte Oficial Excel v2</strong> para o IMT e gera os documentos da 1.ª fase (<code>informacao1</code>, <code>oficio1</code> e <code>metodologia1</code>).</li>
 </ul></li>
-<li><strong>Fase 2 — Repartição pelos Operadores e Congelamento Tarifário</strong>:
+<li><strong>Fase 2 - Repartição pelos Operadores e Congelamento Tarifário</strong>:
 <ul>
 <li>Executada após a conclusão da Fase 1 e assim que o ficheiro mensal de quotas dinâmicas (<code>1_quotas_&lt;mes&gt;&lt;aa&gt;.csv</code>) se encontra apurado no repositório <a href="https://github.com/tmlmobilidade/compensacoes-navegante"><code>Compensacoes</code></a>;</li>
 <li>Decompõe a compensação por título nas três componentes (<strong>Passes Navegante</strong>, <strong>Complemento CM</strong> e <strong>Viver Cascais</strong>), reparte a componente Navegante pelos <strong>11 operadores/autoridades</strong> e estima o <strong>Congelamento Tarifário (TAT)</strong>;</li>
@@ -476,7 +476,7 @@ flowchart TD
     %% -------------------------------------------------------------------------
     %% 2. FASE 1 - APURAMENTO MENSAL (IMT)
     %% -------------------------------------------------------------------------
-    subgraph FASE1["2. Fase 1 — Apuramento Mensal (IMT)"]
+    subgraph FASE1["2. Fase 1 - Apuramento Mensal (IMT)"]
         direction TB
         P01["**01_preparar_dados.R**&lt;br/&gt;- Combinação ITS + Cascais + Azambuja&lt;br/&gt;- Repescagem NIF e exclusão LX-BT&lt;br/&gt;- Conversão Perfil Criança (Nav. 12)&lt;br/&gt;- Correções manuais e recálculo de idade&lt;br/&gt;→ limpos_preagregacao.csv"]
         P02["**02_calcular_compensacoes.R**&lt;br/&gt;- Agregação por titular (comNIF / semNIF)&lt;br/&gt;- Adição de validações Azambuja&lt;br/&gt;- Regra AML (5% até 20 val.)&lt;br/&gt;- Controlo de idade, documentos e validações (≥200)&lt;br/&gt;→ comNIF.csv, semNIF.csv, a_verificar.csv, validacoes_mais200.csv"]
@@ -489,7 +489,7 @@ flowchart TD
     %% -------------------------------------------------------------------------
     %% 3. FASE 2 - REPARTIÇÃO PELOS OPERADORES
     %% -------------------------------------------------------------------------
-    subgraph FASE2["3. Fase 2 — Repartição pelos Operadores e TAT"]
+    subgraph FASE2["3. Fase 2 - Repartição pelos Operadores e TAT"]
         direction TB
         P04["**04_estimar_compensacao_operadores.R**&lt;br/&gt;- Agregação por título e cruzamento com titulos.csv&lt;br/&gt;- Decomposição: Navegante / Complemento CM / Cascais&lt;br/&gt;- Repartição pelos 11 operadores (Quotas PKM)&lt;br/&gt;- Estimativa Congelamento Tarifário (TAT)&lt;br/&gt;→ passejovem_resumo.csv, passejovem_congelamento.csv"]
         P05["**05_exportar_anexo_reparticao.R**&lt;br/&gt;- Construção do Workbook&lt;br/&gt;- Folha 1: Distribuição e Quotas&lt;br/&gt;- Folha 2: Resumo Operadores e Congelamento&lt;br/&gt;→ AnexoII_reparticao.xlsx"]
@@ -614,19 +614,19 @@ flowchart TD
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Regulamento278A2019" class="csl-entry" role="listitem">
-República Portuguesa. 2019. <em>Regulamento n.º 278-A/2019, de 27 de março — Regulamento Metropolitano das Regras Gerais para a Implementação do Sistema Tarifário na Área Metropolitana de Lisboa</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/regulamento/278-a-2019-121665699">https://diariodarepublica.pt/dr/detalhe/regulamento/278-a-2019-121665699</a>.
+República Portuguesa. 2019. <em>Regulamento n.º 278-A/2019, de 27 de março - Regulamento Metropolitano das Regras Gerais para a Implementação do Sistema Tarifário na Área Metropolitana de Lisboa</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/regulamento/278-a-2019-121665699">https://diariodarepublica.pt/dr/detalhe/regulamento/278-a-2019-121665699</a>.
 </div>
 <div id="ref-Regulamento1362C2023" class="csl-entry" role="listitem">
-República Portuguesa. 2023. <em>Regulamento n.º 1362-C/2023, de 27 de dezembro — Regulamento Metropolitano das Regras Gerais para a Implementação do Sistema Tarifário na Área Metropolitana de Lisboa: Sexta alteração ao Regulamento da AML n.º 278-A/2019, de 19 de março</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/regulamento/1362-c-2023-835674356">https://diariodarepublica.pt/dr/detalhe/regulamento/1362-c-2023-835674356</a>.
+República Portuguesa. 2023. <em>Regulamento n.º 1362-C/2023, de 27 de dezembro - Regulamento Metropolitano das Regras Gerais para a Implementação do Sistema Tarifário na Área Metropolitana de Lisboa: Sexta alteração ao Regulamento da AML n.º 278-A/2019, de 19 de março</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/regulamento/1362-c-2023-835674356">https://diariodarepublica.pt/dr/detalhe/regulamento/1362-c-2023-835674356</a>.
 </div>
 <div id="ref-Portaria307A2024" class="csl-entry" role="listitem">
-República Portuguesa. 2024a. <em>Portaria n.º 307-A/2024/1, de 28 de novembro — Primeira alteração à Portaria n.º 7-A/2024, de 5 de janeiro, alargando a gratuitidade dos passes a todos os jovens até aos 23 anos</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/portaria/307-a-2024-898320378">https://diariodarepublica.pt/dr/detalhe/portaria/307-a-2024-898320378</a>.
+República Portuguesa. 2024a. <em>Portaria n.º 307-A/2024/1, de 28 de novembro - Primeira alteração à Portaria n.º 7-A/2024, de 5 de janeiro, alargando a gratuitidade dos passes a todos os jovens até aos 23 anos</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/portaria/307-a-2024-898320378">https://diariodarepublica.pt/dr/detalhe/portaria/307-a-2024-898320378</a>.
 </div>
 <div id="ref-Portaria7A2024" class="csl-entry" role="listitem">
-República Portuguesa. 2024b. <em>Portaria n.º 7-A/2024, de 5 de janeiro — Condições de atribuição dos passes gratuitos para jovens estudantes nas modalidades sub-18+TP e estudante sub-23+TP e procedimentos relativos à sua operacionalização e compensação</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/portaria/7-a-2024-836205473">https://diariodarepublica.pt/dr/detalhe/portaria/7-a-2024-836205473</a>.
+República Portuguesa. 2024b. <em>Portaria n.º 7-A/2024, de 5 de janeiro - Condições de atribuição dos passes gratuitos para jovens estudantes nas modalidades sub-18+TP e estudante sub-23+TP e procedimentos relativos à sua operacionalização e compensação</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/portaria/7-a-2024-836205473">https://diariodarepublica.pt/dr/detalhe/portaria/7-a-2024-836205473</a>.
 </div>
 <div id="ref-Portaria287_2026" class="csl-entry" role="listitem">
-República Portuguesa. 2026. <em>Portaria n.º 287/2026/1, de 7 de julho — Segunda alteração à Portaria n.º 7-A/2024, de 5 de janeiro, reforçando o regime do pagamento convencional por conta às entidades emissoras de títulos de transporte</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/portaria/287-2026-1144685810">https://diariodarepublica.pt/dr/detalhe/portaria/287-2026-1144685810</a>.
+República Portuguesa. 2026. <em>Portaria n.º 287/2026/1, de 7 de julho - Segunda alteração à Portaria n.º 7-A/2024, de 5 de janeiro, reforçando o regime do pagamento convencional por conta às entidades emissoras de títulos de transporte</em>. Diário da República. <a href="https://diariodarepublica.pt/dr/detalhe/portaria/287-2026-1144685810">https://diariodarepublica.pt/dr/detalhe/portaria/287-2026-1144685810</a>.
 </div>
 </div>
 </section>

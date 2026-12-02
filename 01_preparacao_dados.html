@@ -153,7 +153,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><strong>Fase 1 — Apuramento (IMT)</strong></a></li><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparação, Combinação e Limpeza de Dados</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><strong>Fase 1 - Apuramento (IMT)</strong></a></li><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparação, Combinação e Limpeza de Dados</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -190,7 +190,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Fase 1 — Apuramento (IMT)</strong></span></a>
+ <span class="menu-text"><strong>Fase 1 - Apuramento (IMT)</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -219,7 +219,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Fase 2 — Repartição (Operadores)</strong></span></a>
+ <span class="menu-text"><strong>Fase 2 - Repartição (Operadores)</strong></span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -317,7 +317,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><strong>Fase 1 — Apuramento (IMT)</strong></a></li><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparação, Combinação e Limpeza de Dados</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><strong>Fase 1 - Apuramento (IMT)</strong></a></li><li class="breadcrumb-item"><a href="./01_preparacao_dados.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparação, Combinação e Limpeza de Dados</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparação, Combinação e Limpeza de Dados</span></h1>
 </div>
@@ -392,7 +392,7 @@ window.Quarto = {
 <ul>
 <li><strong>Normalização inicial</strong> (<code>normalizar_nif()</code>): valores vazios <code>""</code>, <code>"0"</code> ou <code>"NA"</code> no campo <code>fiscal_number</code> são convertidos para <code>NA_character_</code>.</li>
 <li><strong>Repescagem de NIFs em falta</strong>: no âmbito de auditorias e pedidos de esclarecimento anteriores, foi constituída uma base cumulativa de correspondência entre números de série de cartões e NIFs (<code>data/auxiliar/nif_repescagem.csv</code>), que inclui a coluna <code>ano_mes</code> (ex.: <code>202412</code> para a base original de 2024, <code>202608</code> para os NIFs recuperados no apuramento de agosto de 2026).</li>
-<li><strong>Reprodutibilidade temporal e bloqueio mensal (<code>input/auxiliar_lock/</code>)</strong>: ao processar um determinado mês <code>(ano, mes)</code>, o pipeline verifica primeiro se existe um snapshot bloqueado em <code>data/&lt;ano&gt;_&lt;mm&gt;_&lt;mes&gt;/input/auxiliar_lock/nif_repescagem.csv</code> (<code>caminho_auxiliar()</code>) e filtra apenas os registos com <code>ano_mes &lt;= ano * 100 + mes</code> (<code>filtrar_ate_ano_mes()</code>). Deste modo, novos NIFs adicionados em meses seguintes nunca alteram retroativamente os resultados de meses já fechados (ver <a href="./anexo_repescagem_nif.html"><strong>Anexo — Procedimento Temporário de Repescagem de NIF</strong></a>).</li>
+<li><strong>Reprodutibilidade temporal e bloqueio mensal (<code>input/auxiliar_lock/</code>)</strong>: ao processar um determinado mês <code>(ano, mes)</code>, o pipeline verifica primeiro se existe um snapshot bloqueado em <code>data/&lt;ano&gt;_&lt;mm&gt;_&lt;mes&gt;/input/auxiliar_lock/nif_repescagem.csv</code> (<code>caminho_auxiliar()</code>) e filtra apenas os registos com <code>ano_mes &lt;= ano * 100 + mes</code> (<code>filtrar_ate_ano_mes()</code>). Deste modo, novos NIFs adicionados em meses seguintes nunca alteram retroativamente os resultados de meses já fechados (ver <a href="./anexo_repescagem_nif.html"><strong>Anexo - Procedimento Temporário de Repescagem de NIF</strong></a>).</li>
 <li>O pipeline cruza todos os registos por <code>card_serial_number</code> e preenche o <code>fiscal_number</code> <strong>apenas onde este se encontra ausente (<code>NA</code>)</strong>, preservando sempre o NIF original quando já existe (<code>coalesce(fiscal_number, fiscal_number_rep)</code>).</li>
 <li>A mesma regra de repescagem é aplicada à tabela do <strong>Complemento Azambuja</strong> (<code>dt_az</code>).</li>
 </ul>
@@ -428,7 +428,7 @@ window.Quarto = {
 <p>Após a aplicação das correções de data de nascimento, a coluna <code>age</code> original do ITS pode estar desatualizada. O pipeline recalcula a idade em anos civis completos (via <code>lubridate</code>, respeitando anos bissextos e 29 de fevereiro) para todos os registos com <code>birth_date</code> preenchida, tomando como referência o <strong>último dia do mês anterior ao mês de apuramento</strong> (<span class="math inline">\(t_{\text{ref}} = \text{ANO-MES-01} - 1\text{ dia}\)</span>):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ref_date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">sprintf</span>(<span class="st">"%d-%02d-01"</span>, ano, mes)) <span class="sc">-</span> <span class="fu">days</span>(<span class="dv">1</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>age      <span class="ot">&lt;-</span> <span class="fu">as.integer</span>((birth_date <span class="sc">%--%</span> ref_date) <span class="sc">/</span> <span class="fu">years</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Deste modo, todos os jovens que completam anos durante o mês de referência (incluindo no dia 1 do mês) mantêm a idade que tinham à entrada do mês — garantindo automaticamente que quem completa 24 ou 25 anos em qualquer dia do mês preserva a elegibilidade de 23 ou 24 anos até ao final desse mês.</p>
+<p>Deste modo, todos os jovens que completam anos durante o mês de referência (incluindo no dia 1 do mês) mantêm a idade que tinham à entrada do mês - garantindo automaticamente que quem completa 24 ou 25 anos em qualquer dia do mês preserva a elegibilidade de 23 ou 24 anos até ao final desse mês.</p>
 <p>Em seguida, corrige-se apenas o <strong>limite inferior</strong> de elegibilidade:</p>
 <ul>
 <li><strong>Limite inferior (<code>age == 3</code>)</strong>: se a criança tinha 3 anos no final do mês anterior mas nasceu no mês de referência (<span class="math inline">\(\text{month}(\text{birth\_date}) = \text{MES}\)</span>), completa 4 anos nesse mês e já é elegível <span class="math inline">\(\longrightarrow\)</span> corrige para <code>age = 4L</code>.</li>
