@@ -58,13 +58,19 @@ WHERE CARD_PROFILE_ID IN (127, 130) -- sub23+1
 
 Se tiverem sido recebidas novas correções de NIF, datas de nascimento ou exceções de documentos de identificação validadas pelo Departamento de Clientes, atualizar os ficheiros em `data/auxiliar/` (ver detalhes em [**Tabelas Auxiliares e Dependências**](anexo_auxiliares.qmd)).
 
-### 4. Executar os cálculos da Fase 1 (e auditar listas de verificação)
+### 4. Configurar o mês em `00_config.R` e executar os cálculos da Fase 1
 
-Configurar em [`code/00_config.R`](../code/00_config.R) `RUN_FASE1 <- TRUE` e `RUN_FASE2 <- FALSE` (ou passar como argumentos a `run_pipeline()`) e correr:
+Em [`code/00_config.R`](../code/00_config.R), definir `ANO` e `MES` (único local onde se indica o mês a processar), bem como `RUN_FASE1 <- TRUE`, `RUN_FASE2 <- FALSE` e `RENDER_DOCS <- FALSE`, e correr na linha de comandos:
+
+```powershell
+Rscript code/99_run_pipeline.R
+```
+
+Ou na consola R:
 
 ```r
 source("code/99_run_pipeline.R")
-run_pipeline(ano = 2026, meses = 8, run_fase1 = TRUE, run_fase2 = FALSE, render_docs = FALSE)
+run_pipeline(run_fase1 = TRUE, run_fase2 = FALSE, render_docs = FALSE)
 ```
 
 Após esta primeira execução:
@@ -78,12 +84,16 @@ Após esta primeira execução:
 
 ### 5. Atualizar referências e parâmetros documentais (`doc_params.R`)
 
-1. Registar os números de documento (`numero_informacao1` e `numero_oficio1` para `tipo = "passejovem"`) em `Compensacoes/lists/documents_nr.csv`;
-2. Editar [`code/doc_params.R`](../code/doc_params.R) com `ANO`, `MES`, `mes_nome`, `meses_pagos_ano_atual` e os dados dos pagamentos da ETF;
-3. Gerar os documentos da Fase 1 (`informacao1`, `oficio1` e `metodologia1`):
+1. Registar os números de documento (`numero_informacao1` e `numero_oficio1` para `group = "passejovem"`) em `Compensacoes/lists/documents_nr.csv`;
+2. Editar [`code/doc_params.R`](../code/doc_params.R) apenas com `meses_pagos_ano_atual` e os dados dos pagamentos da ETF (`ANO`, `MES` e `mes_nome` são lidos automaticamente de [`code/00_config.R`](../code/00_config.R));
+3. Gerar os documentos da Fase 1 (`informacao1`, `oficio1` e `metodologia1`), ativando `RENDER_DOCS <- TRUE` em `00_config.R` ou correndo diretamente:
+
+```powershell
+Rscript code/10_documentos.R
+```
 
 ```r
-render_documentos(ano = 2026, mes = 8, run_fase1 = TRUE, run_fase2 = FALSE)
+render_documentos(run_fase1 = TRUE, run_fase2 = FALSE)
 ```
 
 ---
@@ -102,11 +112,17 @@ Confirmar a existência de:
 
 ### 2. Executar a Fase 2 e gerar o Anexo II e Documentos
 
-Por linha de comandos (se `RUN_FASE2 <- TRUE` em `00_config.R`) ou diretamente no R:
+Com `ANO` e `MES` já definidos em [`code/00_config.R`](../code/00_config.R) (e `RUN_FASE1 <- FALSE`, `RUN_FASE2 <- TRUE`, `RENDER_DOCS <- TRUE`), correr por linha de comandos:
+
+```powershell
+Rscript code/99_run_pipeline.R
+```
+
+Ou diretamente no R:
 
 ```r
 source("code/99_run_pipeline.R")
-run_pipeline(ano = 2026, meses = 8, run_fase1 = FALSE, run_fase2 = TRUE, render_docs = TRUE)
+run_pipeline(run_fase1 = FALSE, run_fase2 = TRUE, render_docs = TRUE)
 ```
 
 Validar na pasta `data/<ano>_<mm>_<mes>/output/`:
@@ -125,20 +141,23 @@ Validar na pasta `data/<ano>_<mm>_<mes>/output/`:
 ### Linha de Comandos (PowerShell / Terminal)
 
 ```powershell
-# Processar um mês específico (respeita RUN_FASE1, RUN_FASE2 e RENDER_DOCS de 00_config.R):
-Rscript code/99_run_pipeline.R 2026 7
+# Forma recomendada: usa ANO, MES, RUN_FASE1, RUN_FASE2 e RENDER_DOCS de code/00_config.R
+Rscript code/99_run_pipeline.R
 
-# Processar vários meses em sequência:
+# Override explícito para um ou vários meses (sem alterar 00_config.R):
+Rscript code/99_run_pipeline.R 2026 7
 Rscript code/99_run_pipeline.R 2026 5 6 7
 
 # Processar todos os meses disponíveis em data/ para um ano:
 Rscript code/99_run_pipeline.R 2026
 
-# Executar apenas um passo isolado:
-Rscript code/01_preparar_dados.R 2026 7
-Rscript code/02_calcular_compensacoes.R 2026 7
-Rscript code/03_exportar_reporte.R 2026 7
-Rscript code/10_documentos.R 2026 7
+# Executar apenas um passo isolado (usa ANO/MES de 00_config.R, ou aceitar <ano> <mes> como override):
+Rscript code/01_preparar_dados.R
+Rscript code/02_calcular_compensacoes.R
+Rscript code/03_exportar_reporte.R
+Rscript code/04_estimar_compensacao_operadores.R
+Rscript code/05_exportar_anexo_reparticao.R
+Rscript code/10_documentos.R
 ```
 
 ### Consola R
@@ -146,16 +165,19 @@ Rscript code/10_documentos.R 2026 7
 ```r
 source("code/99_run_pipeline.R")
 
-# Correr pipeline completo para um mês:
+# Correr pipeline completo para o ANO e MES definidos em code/00_config.R:
+run_pipeline()
+
+# Ou com override explícito de ano/meses:
 run_pipeline(ano = 2026, meses = 7)
 
-# Correr passos individuais:
-preparar_dados(2026, 7)
-calcular_compensacoes(2026, 7)
-exportar_reporte(2026, 7)
-estimar_compensacao_operadores(2026, 7)
-exportar_anexo_reparticao(2026, 7)
-render_documentos(2026, 7, run_fase1 = TRUE, run_fase2 = TRUE)
+# Correr passos individuais (usam ANO/MES de 00_config.R por omissão):
+preparar_dados()
+calcular_compensacoes()
+exportar_reporte()
+estimar_compensacao_operadores()
+exportar_anexo_reparticao()
+render_documentos(run_fase1 = TRUE, run_fase2 = TRUE)
 ```
 
 ---
@@ -164,6 +186,8 @@ render_documentos(2026, 7, run_fase1 = TRUE, run_fase2 = TRUE)
 
 | Constante / Variável | Valor Padrão | Descrição |
 | :--- | :--- | :--- |
+| `ANO` | `2026L` | Ano de referência do apuramento (único local de definição; sobreponível via variável de ambiente `ANO` ou argumento CLI) |
+| `MES` | `9L` | Mês de referência (`1`–`12`, único local de definição; sobreponível via variável de ambiente `MES` ou argumento CLI; `mes_nome` é derivado automaticamente) |
 | `RUN_FASE1` | `TRUE` | Executa a Fase 1 (`01` a `03` + documentos 1) |
 | `RUN_FASE2` | `TRUE` | Executa a Fase 2 (`04` e `05` + documentos 2) |
 | `RENDER_DOCS` | `TRUE` | Executa `render_documentos()` no final do pipeline para as fases ativas |
@@ -180,7 +204,7 @@ render_documentos(2026, 7, run_fase1 = TRUE, run_fase2 = TRUE)
 
 1. [ ] Criar `data/<ano>_<mm>_<mes>/input/` e colocar o ficheiro `*PasseJovem*.xlsx` (ITS), `TML_<mes><ano>.xlsx` (Cascais) e `idades23-1_F_AUX_PROFILE_CARDS_<timestamp>.csv` (perfis 127/130 sub23+1 exportados via `code/idades23-1.sql`).
 2. [ ] Atualizar `data/auxiliar/` caso existam novas correções de NIF/data de nascimento ou exceções de documentos.
-3. [ ] Correr a **Fase 1** (`run_fase1 = TRUE`, `run_fase2 = FALSE`).
+3. [ ] Definir `ANO` e `MES` em `code/00_config.R` e correr a **Fase 1** (`RUN_FASE1 <- TRUE`, `RUN_FASE2 <- FALSE`) via `Rscript code/99_run_pipeline.R`.
 4. [ ] Auditar `a_verificar.csv`, `validacoes_mais200.csv`, `age_nok.csv` e `documentos_estranhos_semNIF.csv`; se houver novas correções/exceções, atualizar `data/auxiliar/` e voltar a correr a Fase 1.
 5. [ ] Validar `docs/<ano>_<mm>_reporte_AML_IMT.xlsx`.
 6. [ ] Registar `numero_informacao1` e `numero_oficio1` em `Compensacoes/lists/documents_nr.csv`, atualizar `code/doc_params.R` e compilar `informacao1`, `oficio1` e `metodologia1`.

@@ -68,9 +68,10 @@ data/2026_08_agosto/input/
 
 O reporte é uma cópia do template `Exemplos/Template_PASSE GRATUITO JOVEM - REPORTE - CIM_AT para IMT (Mensal) - 2026 - V2.xlsx`. Não o alteres.
 
-### 5. Parâmetros dos documentos (`code/doc_params.R`)
+### 5. Configurar o mês (`code/00_config.R`) e os parâmetros dos documentos (`code/doc_params.R`)
 
-Editar `ANO`, `MES`, `mes_nome`, `meses_pagos_ano_atual`, os pagamentos ETF, os números de referência (`numero_informacao1`, `numero_oficio1`, e na Fase 2 `numero_informacao2`, `numero_oficio2`) e a `data_documento`.
+- Em `code/00_config.R`: definir `ANO` e `MES` (único local onde se indica o mês a correr) e as fases (`RUN_FASE1`, `RUN_FASE2`, `RENDER_DOCS`).
+- Em `code/doc_params.R`: atualizar `meses_pagos_ano_atual`, os pagamentos ETF e, se necessário, a `data_documento` (os números de referência são lidos automaticamente de `Compensacoes/lists/documents_nr.csv`).
 
 ### 5b. Inputs da Fase 2 (repositório `Compensacoes`)
 
@@ -92,10 +93,11 @@ Para os documentos é necessário o **Quarto CLI**.
 A partir da raiz do projeto:
 
 ```powershell
-# Um mês
-Rscript code/99_run_pipeline.R 2026 8
+# Corre o ANO e MES definidos em code/00_config.R
+Rscript code/99_run_pipeline.R
 
-# Vários meses
+# Ou especificar explicitamente um ou vários meses (override)
+Rscript code/99_run_pipeline.R 2026 8
 Rscript code/99_run_pipeline.R 2026 8 9
 ```
 
@@ -103,7 +105,8 @@ No R
 
 ```r
 source("code/99_run_pipeline.R")
-run_pipeline(ano = 2026, meses = 8)
+run_pipeline()                      # usa ANO e MES de code/00_config.R
+run_pipeline(ano = 2026, meses = 8) # override explícito
 ```
 
 Controlo das fases em `code/00_config.R` (ou como argumentos de `run_pipeline()`):
@@ -149,8 +152,8 @@ Fase 1: `01 → 02 → 03`. Fase 2: `04 → 05`.
 ## 📄 Como Gerar os Documentos
 
 ```powershell
-Rscript code/10_documentos.R            # usa ANO/MES de doc_params.R
-Rscript code/10_documentos.R 2026 8     # mês específico
+Rscript code/10_documentos.R            # usa ANO/MES de 00_config.R
+Rscript code/10_documentos.R 2026 8     # mês específico (override)
 ```
 
 Renderiza para PDF (Typst) e DOCX (controlado por `RENDER_PDF` / `RENDER_DOCX` em `doc_params.R`) e copia para `output/docs/`:

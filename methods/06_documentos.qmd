@@ -50,21 +50,20 @@ Renderizados quando `RUN_FASE2 = TRUE` (requerem que os scripts da Fase 1 já te
 
 ## Parâmetros Centralizados de Emissão (`code/doc_params.R`)
 
-Todos os parâmetros variáveis de mês para mês encontram-se centralizados em [`code/doc_params.R`](../code/doc_params.R):
+O ano e o mês de referência (`ANO`, `MES` e `mes_nome`) são definidos num único local em [`code/00_config.R`](../code/00_config.R) e carregados automaticamente por [`code/doc_params.R`](../code/doc_params.R). Os restantes parâmetros variáveis de emissão documental (pagamentos ETF e opções de formato) encontram-se centralizados em [`code/doc_params.R`](../code/doc_params.R):
 
 ```r
-ANO      <- 2026
-MES      <- 7
-mes_nome <- "julho"
+# ANO, MES e mes_nome são herdados automaticamente de code/00_config.R
 
 # ---- Pagamentos ETF (Tabela 5) -----------------------------------------------
-meses_pagos_ano_atual <- 1:5   # meses do ano corrente já pagos pela ETF
+meses_pagos_ano_atual <- 1:6   # meses do ano corrente já pagos pela ETF
 
 # ---- Pagamentos por conta (Portaria n.º 287/2026/1) --------------------------
-pagamentos_conta_n     <- 2
-pagamentos_conta_valor <- pagamentos_conta_n * 11216593.11
-pagamentos_ETF_valor   <- 12985596
-pagamentos_ETF_data    <- "28 de julho de 2026"
+pagamentos_conta_n             <- 2
+pagamentos_conta_valor         <- pagamentos_conta_n * 11216593.11
+pagamentos_conta_parcial_valor <- 9955243.40
+pagamentos_ETF_valor           <- 12985596
+pagamentos_ETF_data            <- "28 de julho de 2026"
 
 # ---- Configuração de renderização --------------------------------------------
 RENDER_PDF  <- TRUE
@@ -105,10 +104,10 @@ A produção documental partilha a infraestrutura gráfica institucional da TML:
 ## Como Renderizar Documentos
 
 ```powershell
-# Renderizar todos os documentos das fases ativas (usando ANO e MES de doc_params.R):
+# Renderizar todos os documentos das fases ativas (usando ANO e MES de 00_config.R):
 Rscript code/10_documentos.R
 
-# Renderizar para um ano e mês específicos:
+# Renderizar para um ano e mês específicos (override):
 Rscript code/10_documentos.R 2026 7
 ```
 
@@ -117,10 +116,10 @@ Ou diretamente a partir de uma sessão R:
 ```r
 source("code/10_documentos.R")
 
-# Renderizar ambas as fases (ou controlar via run_fase1 / run_fase2):
-render_documentos(ano = 2026, mes = 7, run_fase1 = TRUE, run_fase2 = TRUE)
+# Renderizar usando ANO e MES de 00_config.R (controlando via run_fase1 / run_fase2):
+render_documentos(run_fase1 = TRUE, run_fase2 = TRUE)
 
 # Renderizar apenas um documento específico:
-render_qmd_doc("informacao2.qmd", ano = 2026, mes = 7)
+render_qmd_doc("informacao2.qmd")
 ```
 
