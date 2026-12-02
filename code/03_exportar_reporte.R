@@ -166,7 +166,7 @@ fill_cabecalho <- function(wb, sheet, ano, mes) {
 #' @param ano  Ano de referência
 #' @param mes  Mês de referência
 #' @param raiz Raiz do projecto
-exportar_reporte <- function(ano, mes, raiz = here_root()) {
+exportar_reporte <- function(ano = ANO, mes = MES, raiz = here_root()) {
 
   paths <- month_paths(ano, mes, raiz)
   stopifnot(dir.exists(paths$output))
@@ -465,7 +465,6 @@ if (!interactive() && identical(sys.frames(), list())) {
   if (length(args) >= 2) {
     exportar_reporte(ano = as.integer(args[1]), mes = as.integer(args[2]))
   } else {
-    cat("Uso: Rscript code/03_exportar_reporte.R <ano> <mes>\n")
-    cat("Ex:  Rscript code/03_exportar_reporte.R 2026 7\n")
+    exportar_reporte(ano = ANO, mes = MES)
   }
 }

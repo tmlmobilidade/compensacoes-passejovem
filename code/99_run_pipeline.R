@@ -11,12 +11,14 @@
 #   6. Renderizar documentos           (10_documentos.R)
 #
 # Uso (linha de comandos):
-#   Rscript 99_run_pipeline.R              # processa todos os meses em data/
-#   Rscript 99_run_pipeline.R 2026 7       # processa julho 2026
-#   Rscript 99_run_pipeline.R 2026 5 6 7   # processa maio, junho e julho 2026
+#   Rscript code/99_run_pipeline.R              # usa ANO e MES de 00_config.R
+#   Rscript code/99_run_pipeline.R 2026         # processa todos os meses de 2026
+#   Rscript code/99_run_pipeline.R 2026 7       # processa julho 2026
+#   Rscript code/99_run_pipeline.R 2026 5 6 7   # processa maio, junho e julho 2026
 #
 # Uso (dentro do R / RStudio):
-#   source("99_run_pipeline.R")
+#   source("code/99_run_pipeline.R")
+#   run_pipeline()                              # usa ANO e MES de 00_config.R
 #   run_pipeline(ano = 2026, meses = 7)
 #   run_pipeline(ano = 2026, meses = c(5, 6, 7))
 # =============================================================================
@@ -56,8 +58,8 @@ source(file.path(code_dir, "10_documentos.R"),                     local = TRUE)
 
 #' Corre o pipeline completo para o ano e meses indicados.
 #'
-#' @param ano         Ano de referência (ex: 2026)
-#' @param meses       Vector de meses a processar (ex: c(5, 6, 7))
+#' @param ano         Ano de referência (por omissão: ANO definido em 00_config.R)
+#' @param meses       Vector de meses a processar (por omissão: MES definido em 00_config.R).
 #'                    Se NULL, detecta automaticamente os meses disponíveis em data/
 #' @param render_docs Lógico; se TRUE renderiza os documentos oficiais (PDF/Word).
 #'                    Por omissão usa RENDER_DOCS definido em 00_config.R.
@@ -67,7 +69,7 @@ source(file.path(code_dir, "10_documentos.R"),                     local = TRUE)
 #' @param run_fase2   Lógico; se TRUE executa a Fase 2 (scripts 04 e 05 +
 #'                    documentos metodologia2, informacao2, oficio2). Por omissão
 #'                    usa RUN_FASE2 definido em 00_config.R.
-run_pipeline <- function(ano, meses = NULL, render_docs = RENDER_DOCS,
+run_pipeline <- function(ano = ANO, meses = MES, render_docs = RENDER_DOCS,
                          run_fase1 = RUN_FASE1, run_fase2 = RUN_FASE2) {
   t0_pipe <- proc.time()
 
@@ -141,15 +143,15 @@ if (!interactive()) {
   args <- commandArgs(trailingOnly = TRUE)
 
   if (length(args) == 0) {
-    # Sem argumentos: detectar meses automaticamente para o ano actual
-    run_pipeline(ano = as.integer(format(Sys.Date(), "%Y")))
+    # Sem argumentos: usa ANO e MES definidos em 00_config.R
+    run_pipeline(ano = ANO, meses = MES)
 
   } else if (length(args) == 1) {
-    # Rscript 99_run_pipeline.R 2026  -> todos os meses de 2026
-    run_pipeline(ano = as.integer(args[1]))
+    # Rscript code/99_run_pipeline.R 2026  -> todos os meses de 2026
+    run_pipeline(ano = as.integer(args[1]), meses = NULL)
 
   } else {
-    # Rscript 99_run_pipeline.R 2026 5 6 7  -> meses específicos
+    # Rscript code/99_run_pipeline.R 2026 5 6 7  -> meses específicos
     ano   <- as.integer(args[1])
     meses <- as.integer(args[-1])
     run_pipeline(ano = ano, meses = meses)

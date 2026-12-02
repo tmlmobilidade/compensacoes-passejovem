@@ -6,9 +6,12 @@
 # É automaticamente carregado por informacao1.qmd e 10_documentos.R via source().
 # =============================================================================
 
-ANO      <- 2026
-MES      <- 9
-mes_nome <- "setembro"
+# ---- Garantir que 00_config.R (ANO, MES, mes_nome) está carregado ------------
+# ANO e MES são definidos num único local: code/00_config.R
+if (!exists("ANO") || !exists("MES") || !exists("MESES_PT")) {
+  source(here::here("code", "00_config.R"))
+}
+mes_nome <- tolower(MESES_PT[MES])
 
 # ---- Pagamentos ETF (Tabela 5) -----------------------------------------------
 # Meses do ano corrente que já foram pagos pela ETF à data da emissão

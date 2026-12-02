@@ -167,7 +167,7 @@ fatores_congelamento <- function(ano_ref) {
 # Função principal
 # =============================================================================
 
-estimar_compensacao_operadores <- function(ano, mes, raiz = here_root()) {
+estimar_compensacao_operadores <- function(ano = ANO, mes = MES, raiz = here_root()) {
   paths <- month_paths(ano, mes, raiz)
   message(sprintf("[04] Estimativa por operador %d/%02d", ano, mes))
 
@@ -381,4 +381,17 @@ estimar_compensacao_operadores <- function(ano, mes, raiz = here_root()) {
   print(congelamento |> select(linha, compensacao_total))
   invisible(list(resumo = resumo, congelamento = congelamento,
                  titulos = agg_out, fatores = fc))
+}
+
+
+# -----------------------------------------------------------------------------
+# Execução directa: Rscript code/04_estimar_compensacao_operadores.R [ano mes]
+# -----------------------------------------------------------------------------
+if (!interactive() && identical(sys.frames(), list())) {
+  args <- commandArgs(trailingOnly = TRUE)
+  if (length(args) >= 2) {
+    estimar_compensacao_operadores(ano = as.integer(args[1]), mes = as.integer(args[2]))
+  } else {
+    estimar_compensacao_operadores(ano = ANO, mes = MES)
+  }
 }

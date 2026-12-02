@@ -8,6 +8,32 @@
 
 
 # -----------------------------------------------------------------------------
+# Parâmetros principais (alterar aqui para correr um mês)
+# -----------------------------------------------------------------------------
+
+ANO <- 2026L
+MES <- 9L      # 1 = janeiro, ..., 7 = julho, 8 = agosto, 9 = setembro, ...
+
+# Executar a Fase 1 (apuramento para o IMT: scripts 01 a 03 +
+# documentos informacao1, oficio1 e metodologia1)?
+# Executar a Fase 2 (repartição por operador e congelamento: scripts 04 e 05 +
+# documentos metodologia2, informacao2 e oficio2)?
+RUN_FASE1 <- TRUE
+RUN_FASE2 <- TRUE
+
+# Renderizar os documentos oficiais em PDF/Word (10_documentos.R)?
+#   FALSE -> salta a renderização Quarto (informacao, oficio, metodologia)
+#   TRUE  -> executa render_documentos() no final do pipeline
+RENDER_DOCS <- TRUE
+
+# Substituição por variáveis de ambiente (execução via CLI / batch / Quarto)
+if (nzchar(Sys.getenv("ANO")))         ANO         <- as.integer(Sys.getenv("ANO"))
+if (nzchar(Sys.getenv("MES")))         MES         <- as.integer(Sys.getenv("MES"))
+if (nzchar(Sys.getenv("RUN_FASE1")))   RUN_FASE1   <- as.logical(Sys.getenv("RUN_FASE1"))
+if (nzchar(Sys.getenv("RUN_FASE2")))   RUN_FASE2   <- as.logical(Sys.getenv("RUN_FASE2"))
+if (nzchar(Sys.getenv("RENDER_DOCS"))) RENDER_DOCS <- as.logical(Sys.getenv("RENDER_DOCS"))
+
+# -----------------------------------------------------------------------------
 # Pacotes
 # -----------------------------------------------------------------------------
 pkgs <- c("data.table", "dplyr", "readxl", "openxlsx", "lubridate", "stringr")
@@ -22,25 +48,6 @@ suppressPackageStartupMessages({
   library(lubridate)    # manipulação de datas
   library(stringr)      # manipulação de strings
 })
-
-
-# -----------------------------------------------------------------------------
-# Controlo de fases do pipeline
-# -----------------------------------------------------------------------------
-
-# Executar a Fase 1 (apuramento para o IMT: scripts 01 a 03 +
-# documentos informacao1, oficio1 e metodologia1)?
-# Executar a Fase 2 (repartição por operador e congelamento: scripts 04 e 05 +
-# documentos metodologia2, informacao2 e oficio2)?
-RUN_FASE1 <- TRUE
-RUN_FASE2 <- TRUE
-
-
-# Renderizar os documentos oficiais em PDF/Word (10_documentos.R)?
-#   FALSE -> salta a renderização Quarto (informacao, oficio, metodologia)
-#   TRUE  -> executa render_documentos() no final do pipeline
-RENDER_DOCS <- TRUE
-
 
 # -----------------------------------------------------------------------------
 # Constantes de negócio
@@ -75,6 +82,7 @@ MESES_PT <- c("janeiro", "fevereiro", "março", "abril", "maio", "junho",
                "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
 
 MESES_PT_UPPER <- toupper(MESES_PT)
+mes_nome       <- MESES_PT[MES]
 
 
 # -----------------------------------------------------------------------------

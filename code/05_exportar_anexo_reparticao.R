@@ -23,7 +23,7 @@ source(file.path(dirname(sys.frame(1)$ofile), "00_config.R"),
 #' @param ano  Ano de referência (ex.: 2026)
 #' @param mes  Mês de referência (1–12)
 #' @param raiz Raiz do projecto PasseJovem
-exportar_anexo_reparticao <- function(ano, mes, raiz = here_root()) {
+exportar_anexo_reparticao <- function(ano = ANO, mes = MES, raiz = here_root()) {
   paths    <- month_paths(ano, mes, raiz)
   ops      <- names(OPERADORES_RESUMO)
   n_ops    <- length(ops)
@@ -654,4 +654,17 @@ exportar_anexo_reparticao <- function(ano, mes, raiz = here_root()) {
   })
 
   invisible(path_xlsx)
+}
+
+
+# -----------------------------------------------------------------------------
+# Execução directa: Rscript code/05_exportar_anexo_reparticao.R [ano mes]
+# -----------------------------------------------------------------------------
+if (!interactive() && identical(sys.frames(), list())) {
+  args <- commandArgs(trailingOnly = TRUE)
+  if (length(args) >= 2) {
+    exportar_anexo_reparticao(ano = as.integer(args[1]), mes = as.integer(args[2]))
+  } else {
+    exportar_anexo_reparticao(ano = ANO, mes = MES)
+  }
 }

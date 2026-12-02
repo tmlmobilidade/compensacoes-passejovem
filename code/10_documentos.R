@@ -3,11 +3,12 @@
 # Passe Gratuito para Jovens - TML
 #
 # Uso (linha de comandos):
-#   Rscript code/10_documentos.R              # usa parâmetros de doc_params.R
+#   Rscript code/10_documentos.R              # usa ANO/MES de 00_config.R
 #   Rscript code/10_documentos.R 2026 7       # renderiza julho 2026
 #
 # Uso (dentro do R / RStudio):
 #   source("code/10_documentos.R")
+#   render_documentos()                       # usa ANO/MES de 00_config.R
 #   render_documentos(ano = 2026, mes = 7)
 # =============================================================================
 
@@ -45,6 +46,15 @@ render_qmd_doc <- function(qmd_name, ano = ANO, mes = MES, raiz = here_root(),
   message(sprintf("A renderizar %s para: %s / %d", qmd_name, mes_nm, ano))
   message(sprintf("Pasta de saída: %s", docs_dir))
   message("=================================================================")
+
+  # Garantir que o processo filho Quarto recebe exatamente o ano/mes pedidos
+  old_ano <- Sys.getenv("ANO", unset = NA_character_)
+  old_mes <- Sys.getenv("MES", unset = NA_character_)
+  Sys.setenv(ANO = as.character(ano), MES = as.character(mes))
+  on.exit({
+    if (is.na(old_ano)) Sys.unsetenv("ANO") else Sys.setenv(ANO = old_ano)
+    if (is.na(old_mes)) Sys.unsetenv("MES") else Sys.setenv(MES = old_mes)
+  }, add = TRUE)
 
   # 1. Garantir reference-doc atualizado (apenas se for gerar Word)
   if (isTRUE(render_docx)) {

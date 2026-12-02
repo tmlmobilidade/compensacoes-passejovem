@@ -385,7 +385,7 @@ construir_lxbt_simultaneos <- function(lx_raw, dt_comNIF, dt_semNIF, ano, mes) {
 #' @param mes  Mês de referência (1–12)
 #' @param raiz Raiz do projecto (detectada automaticamente)
 #' @return Lista invisível com os data.tables: comNIF, semNIF
-calcular_compensacoes <- function(ano, mes, raiz = here_root()) {
+calcular_compensacoes <- function(ano = ANO, mes = MES, raiz = here_root()) {
 
   paths <- month_paths(ano, mes, raiz)
   stopifnot(dir.exists(paths$output))
@@ -1105,7 +1105,6 @@ if (!interactive() && identical(sys.frames(), list())) {
   if (length(args) >= 2) {
     calcular_compensacoes(ano = as.integer(args[1]), mes = as.integer(args[2]))
   } else {
-    cat("Uso: Rscript code/02_calcular_compensacoes.R <ano> <mes>\n")
-    cat("Ex:  Rscript code/02_calcular_compensacoes.R 2026 7\n")
+    calcular_compensacoes(ano = ANO, mes = MES)
   }
 }

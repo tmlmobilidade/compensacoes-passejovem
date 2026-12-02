@@ -36,7 +36,7 @@ source(file.path(dirname(sys.frame(1)$ofile), "00_config.R"),
 #' @param mes  Mês de referência (1–12)
 #' @param raiz Raiz do projecto (detectada automaticamente)
 #' @return Lista invisível com os data.tables: passe_jovem, azambuja
-preparar_dados <- function(ano, mes, raiz = here_root()) {
+preparar_dados <- function(ano = ANO, mes = MES, raiz = here_root()) {
 
   paths <- month_paths(ano, mes, raiz)
   stopifnot(dir.exists(paths$input))
@@ -354,7 +354,6 @@ if (!interactive() && identical(sys.frames(), list())) {
   if (length(args) >= 2) {
     preparar_dados(ano = as.integer(args[1]), mes = as.integer(args[2]))
   } else {
-    cat("Uso: Rscript code/01_preparar_dados.R <ano> <mes>\n")
-    cat("Ex:  Rscript code/01_preparar_dados.R 2026 7\n")
+    preparar_dados(ano = ANO, mes = MES)
   }
 }
