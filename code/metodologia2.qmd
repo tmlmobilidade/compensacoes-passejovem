@@ -386,21 +386,29 @@ No caso dos títulos próprios dos operadores, nomeadamente os passes AT Cascais
 
 # Compensação pelo congelamento do preço dos passes
 
+Conforme previsto na secção VI do Anexo V ao Regulamento, sempre que uma Autoridade de Transportes decida pela atualização tarifária dos preços dos passes Navegante inferior à TAT e preveja o respetivo financiamento, os Operadores devem ser compensados no montante correspondente à perda de receita tarifária resultante dessa medida.
+
+Dada a imposição, por via da LOE 2024, da manutenção dos preços dos passes de transportes públicos vigentes em 2023, e da deliberação da AML de congelamento do preço dos passes Navegante dos anos de 2024 e 2025, compete à TML determinar e transferir o valor a compensar a cada Operador, nos termos do ponto n.º 23.2 do Anexo V.
+
+Esta compensação deve ser calculada sobre a receita devida a cada Operador, mas também sobre as compensações devidas pela disponibilização de títulos Navegante bonificados, nomeadamente os passes Sub18+TP e Sub23+TP, Circula PT, Antigo Combatente e bonificação de Setúbal.
+
 Adicionalmente ao valor da compensação pela disponibilização dos passes gratuitos jovem, é necessário determinar o valor de compensação pelo congelamento do preço de referência destes passes. 
 
-O valor da compensação por congelamento dos preços dos **passes Navegante**, aplicada às respetivas compensações por disponibilização dos passes gratuitos jovem, corresponde a: 
+O fator de congelamento dos preços dos **passes Navegante**, a aplicar aos valores das respetivas compensações por disponibilização dos passes gratuitos jovem, corresponde a: 
 
 $$
-\text{Congelamento}_{\text{Passes Navegante}} = (1 + \text{TAT}_{2024}) \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026}) - 1
+\text{Fator Congelamento}_{\text{Passes Navegante}} = (1 + \text{TAT}_{2024}) \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026}) - 1
 $$
 
-Já no caso dos **títulos próprios**, só em 2024 é que o seu congelamento foi uma decisão imposta por outra Autoridade de Transportes, que não a própria, pelo que a mesma compensação por congelamento do preço, corresponde apenas a:
+Já no caso do fator de congelamento dos **títulos próprios**, corresponde apenas a:
 
 $$
-\text{Congelamento}_{\text{Outros Passes}} = \text{TAT}_{2024} \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026})
+\text{FatorCongelamento}_{\text{Outros Passes}} = \text{TAT}_{2024} \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026})
 $$
 
-Em que os valores da TAT são:
+uma vez que só em 2024 é que o seu congelamento foi uma decisão imposta por outra Autoridade de Transportes, que não a própria.
+
+Os valores da TAT são:
 
 ```{r}
 t_tat <- data.frame(
@@ -417,5 +425,3 @@ tml_table(
   bold_total = FALSE
 )
 ```
-
-
